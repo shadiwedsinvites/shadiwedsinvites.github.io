@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShadiWeds Invites — Client & Demo Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071b14;
+      --bg-card: #0c271d;
+      --bg-card-hover: #103226;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --gold: #e2be64;
+      --gold-bright: #f3d47c;
+      --gold-dark: #b89135;
+      --text-main: #f5f2eb;
+      --text-muted: #9eb3aa;
+      --green-btn: #1f8a4c;
+      --green-btn-hover: #25a35a;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --danger-text: #fca5a5;
+      --danger-solid: #dc2626;
+      --danger-solid-hover: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #0e3326 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 36px 18px 60px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .header {
+      text-align: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(226, 190, 100, 0.08);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--gold-bright);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 14px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+    .stat-num { font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold-bright); font-weight: 700; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .search-wrap { flex: 1; min-width: 240px; position: relative; }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 12px 16px 12px 40px;
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(226, 190, 100, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--gold); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #131c17;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover { filter: brightness(1.07); }
+    .btn-green { background: var(--green-btn); border-color: transparent; color: #fff; }
+    .btn-green:hover { background: var(--green-btn-hover); }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(220, 38, 38, 0.3);
+      border-color: #f87171;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-solid);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-danger:hover { background: var(--danger-solid-hover); }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tabs-left { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab.active {
+      background: rgba(226, 190, 100, 0.16);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .token-pill {
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .token-pill.ready {
+      border-color: rgba(110, 231, 183, 0.4);
+      color: #6ee7b7;
+      background: rgba(31, 138, 76, 0.14);
+    }
+
+    .cards-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .card-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: 0.2s;
+    }
+
+    .card-row:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(226, 190, 100, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .card-info { flex: 1; min-width: 230px; }
+
+    .card-title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-transform: capitalize;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .tag-client { background: rgba(226, 190, 100, 0.15); color: var(--gold); border: 1px solid var(--border-gold); }
+    .tag-demo { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .tag-clean { background: rgba(31, 138, 76, 0.18); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.3); }
+
+    .card-url {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+      font-family: monospace;
+    }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .action-btn { padding: 9px 13px; border-radius: 11px; font-size: 12.5px; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 10, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .overlay.show { display: flex; }
+
+    .modal {
+      background: #0d2b20;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px;
+      max-width: 470px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .modal h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .field-label {
+      display: block;
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--gold);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field-hint {
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: -6px 0 14px;
+      line-height: 1.45;
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(226, 190, 100, 0.55);
+      background: rgba(7, 27, 20, 0.72);
+      border-radius: 16px;
+      padding: 22px 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--gold-bright);
+      background: rgba(226, 190, 100, 0.1);
+    }
+
+    .dropzone-icon { font-size: 26px; margin-bottom: 6px; }
+    .dropzone-title { font-size: 14px; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
+    .dropzone-sub { font-size: 12px; color: var(--text-muted); }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .type-opt {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .type-opt.active {
+      background: rgba(226, 190, 100, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .preview-url-box {
+      background: rgba(7, 27, 20, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .preview-url-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .preview-url-val {
+      font-family: monospace;
+      font-size: 12.5px;
+      color: #6ee7b7;
+      word-break: break-all;
+    }
+
+    .overwrite-warn {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .delete-box {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid var(--danger-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .delete-box-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+      text-transform: capitalize;
+    }
+
+    .delete-box-meta {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--danger-text);
+      word-break: break-all;
+    }
+
+    .sticker-preview-wrap {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(45deg, #2b3a34 25%, transparent 25%),
+        linear-gradient(-45deg, #2b3a34 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2b3a34 75%),
+        linear-gradient(-45deg, transparent 75%, #2b3a34 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #1f2b26;
+      border: 1px solid rgba(243, 212, 124, 0.35);
+    }
+
+    #stickerCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      text-align: center;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--gold);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-gold);
+      border-radius: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0d2b20;
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen" class="overlay">
+    <div class="modal">
+      <div class="badge" style="margin-bottom:10px;">ShadiWeds Vault</div>
+      <h2>Dashboard Locked</h2>
+      <p>Apna ShadiWeds Studio PIN enter karein</p>
+      <input type="password" id="pinInput" class="modal-input" placeholder="Enter PIN..." maxlength="10" onkeydown="if(event.key==='Enter') unlockApp()" />
+      <div class="modal-btns">
+        <button class="btn btn-gold" onclick="unlockApp()">Unlock Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct Upload Modal -->
+  <div id="uploadModal" class="overlay" onclick="if(event.target===this && !isUploading) closeModal('uploadModal')">
+    <div class="modal">
+      <h2>Upload New Invitation</h2>
+      <p>GitHub khole baghair seedha yahin se HTML card live publish karein.</p>
+
+      <div id="uploadNoTokenBox" style="display:none;">
+        <p style="color:#f3d47c; margin-bottom:16px;">
+          Direct Upload aur Delete ke liye pehle <b>⚙ Repo Settings</b> mein apna GitHub Token paste kar dein (sirf ek baar setup karna hota hai).
+        </p>
+        <div class="modal-btns">
+          <button class="btn btn-gold" onclick="closeModal('uploadModal'); openSettings();">⚙ Add GitHub Token</button>
+          <a id="githubUploadFallback" href="#" target="_blank" class="btn">↗ Open GitHub Upload</a>
+          <button class="btn" onclick="closeModal('uploadModal')">Cancel</button>
+        </div>
+      </div>
+
+      <div id="uploadWithTokenBox">
+        <input type="file" id="htmlFileInput" accept=".html,.htm" style="display:none;" onchange="handleFileSelect(this.files[0])" />
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('htmlFileInput').click()">
+          <div class="dropzone-icon">📄</div>
+          <div id="dropzoneTitle" class="dropzone-title">HTML File Choose ya Drag & Drop Karein</div>
+          <div id="dropzoneSub" class="dropzone-sub">Sirf .html wedding invitation file select karein</div>
+        </div>
+
+        <label class="field-label">Card Type</label>
+        <div class="type-toggle">
+          <button type="button" id="typeClientBtn" class="type-opt active" onclick="setUploadType('client')">💍 Client Card</button>
+          <button type="button" id="typeDemoBtn" class="type-opt" onclick="setUploadType('demo')">✨ Demo Sample</button>
+        </div>
+
+        <label class="field-label" for="uploadSlugInput">Clean Link Name (e.g. ali-fatima)</label>
+        <input type="text" id="uploadSlugInput" class="modal-input" placeholder="ali-fatima" oninput="updateUploadPreview()" />
+
+        <div class="preview-url-box">
+          <div class="preview-url-label">Final Clean Link Preview</div>
+          <div id="uploadUrlPreview" class="preview-url-val">https://shadiwedsinvites.github.io/...</div>
+        </div>
+
+        <div id="overwriteWarn" class="overwrite-warn">
+          ⚠ Is naam ka card pehle se live hai — publish karne par naye HTML file se automatically update/replace ho jayega.
+        </div>
+
+        <div class="modal-btns">
+          <button id="publishUploadBtn" class="btn btn-gold" onclick="executeUpload()" disabled>🚀 Publish Live</button>
+          <button id="cancelUploadBtn" class="btn" onclick="closeModal('uploadModal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24K Gold SW Sticker QR Modal -->
+  <div id="qrModal" class="overlay" onclick="if(event.target===this) closeModal('qrModal')">
+    <div class="modal">
+      <h2 id="qrCardTitle">24K Gold SW QR</h2>
+      <p>WhatsApp, Instagram post, ya printed wedding card par lagane ke liye ready PNG sticker.</p>
+      <div class="sticker-preview-wrap">
+        <canvas id="stickerCanvas" width="750" height="1000"></canvas>
+      </div>
+      <div class="modal-btns">
+        <button class="btn btn-gold" onclick="downloadStickerQR()">⬇ Download QR Sticker (PNG)</button>
+        <button class="btn" onclick="closeModal('qrModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="overlay" onclick="if(event.target===this && !isDeleting) closeModal('deleteModal')">
+    <div class="modal" style="border-color: rgba(248, 113, 113, 0.7);">
+      <h2 style="color: #fca5a5;">Delete Invitation?</h2>
+      <p>Ye card aap ki GitHub repository se permanently delete ho jayega aur live link band ho jayega.</p>
+
+      <div class="delete-box">
+        <div class="delete-box-title" id="delCardTitle">Card Name</div>
+        <div class="delete-box-meta" id="delCardPath">file.html</div>
+        <div class="delete-box-meta" id="delCardUrl" style="color: #9eb3aa; margin-top: 4px;">https://...</div>
+      </div>
+
+      <p id="delNoTokenNote" style="display:none; color:#f3d47c; font-size:12.5px; margin-bottom:14px;">
+        Direct 1-Click Delete ke liye pehle <b>⚙ Repo Settings</b> mein apna GitHub Token add karein, ya neeche button se seedha GitHub par delete kar dein.
+      </p>
+
+      <div class="modal-btns" id="delWithTokenBtns">
+        <button id="confirmDeleteBtn" class="btn btn-danger" onclick="executeDelete()">🗑 Yes, Delete Permanently</button>
+        <button id="cancelDeleteBtn" class="btn" onclick="closeModal('deleteModal')">Cancel</button>
+      </div>
+
+      <div class="modal-btns" id="delNoTokenBtns" style="display:none;">
+        <button class="btn btn-gold" onclick="closeModal('deleteModal'); openSettings();">⚙ Add GitHub Token</button>
+        <a id="githubDeleteFallback" href="#" target="_blank" class="btn btn-danger-soft">↗ Open on GitHub</a>
+        <button class="btn" onclick="closeModal('deleteModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="overlay" onclick="if(event.target===this) closeModal('settingsModal')">
+    <div class="modal">
+      <h2>ShadiWeds Settings</h2>
+      <p>GitHub repository, Lock PIN, aur Direct Upload/Delete Token yahan se manage karein.</p>
+
+      <label class="field-label" for="setOwner">GitHub Username</label>
+      <input type="text" id="setOwner" class="modal-input" placeholder="shadiwedsinvites" />
+
+      <label class="field-label" for="setRepo">Repository Name</label>
+      <input type="text" id="setRepo" class="modal-input" placeholder="shadiwedsinvites.github.io" />
+
+      <label class="field-label" for="setBase">Base URL</label>
+      <input type="text" id="setBase" class="modal-input" placeholder="https://shadiwedsinvites.github.io/" />
+
+      <label class="field-label" for="setPin">Dashboard Lock PIN</label>
+      <input type="text" id="setPin" class="modal-input" placeholder="4554" />
+
+      <label class="field-label" for="setToken">GitHub Token (Direct Upload & Delete ke liye)</label>
+      <input type="password" id="setToken" class="modal-input" placeholder="github_pat_... (sirf aap ke browser mein save hoga)" autocomplete="off" />
+      <div class="field-hint">
+        Sirf isi browser (localStorage) mein save hota hai. Fine-grained token mein <b>Contents: Read and write</b> permission dein — yehi token Upload aur Delete dono chalayega.
+      </div>
+
+      <div class="modal-btns">
+        <button class="btn btn-gold" onclick="saveSettings()">Save & Reload</button>
+        <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="badge">SHADIWEDS INVITES</div>
+      <h1>CLIENT & DEMO INVITATION LINKS</h1>
+      <p class="subtitle">Bina GitHub khole yahin se Upload, Clean Link, 24K Gold SW QR aur Delete — sab ek hi jagah</p>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-label">Total Published</span>
+        <span class="stat-num" id="statTotal">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Client Invitations</span>
+        <span class="stat-num" id="statClients">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Demo Samples</span>
+        <span class="stat-num" id="statDemos">0</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Client ya demo ka naam search karein..." oninput="renderCards()" />
+      </div>
+      <button class="btn btn-gold" onclick="openUploadModal()">⬆ Upload New</button>
+      <button class="btn" onclick="openSettings()">⚙ Repo Settings</button>
+      <button class="btn" onclick="loadRepoFiles()">↻ Refresh</button>
+      <button class="btn" onclick="lockApp()">🔒 Lock</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tabs-left">
+        <button class="tab active" onclick="setFilter('all', this)">All Cards</button>
+        <button class="tab" onclick="setFilter('client', this)">💍 Client Cards</button>
+        <button class="tab" onclick="setFilter('demo', this)">✨ Demo Samples</button>
+      </div>
+      <button id="tokenStatusPill" class="token-pill" onclick="openSettings()">🔑 Direct Upload/Delete: Setup Token</button>
+    </div>
+
+    <div id="cardsList" class="cards-list">
+      <div class="empty">Loading your invitations from GitHub...</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_CFG = {
+      owner: "shadiwedsinvites",
+      repo: "shadiwedsinvites.github.io",
+      baseUrl: "https://shadiwedsinvites.github.io/",
+      pin: "4554",
+      token: ""
+    };
+
+    const IGNORE_FILES = [
+      "index.html",
+      "dashboard.html",
+      "admin.html",
+      "shadiweds-dashboard.html",
+      "shadiweds-dashboard-v2.html",
+      "shadiweds-dashboard-v3.html",
+      "shadiweds-dashboard-v4.html"
+    ];
+    const IGNORE_DIRS = [".github", "assets", "images", "img", "css", "js", "fonts"];
+
+    let saved = JSON.parse(localStorage.getItem("swi_cfg") || "null");
+    let cfg = saved ? { ...DEFAULT_CFG, ...saved } : { ...DEFAULT_CFG };
+    localStorage.setItem("swi_cfg", JSON.stringify(cfg));
+
+    let cards = [];
+    let filteredCards = [];
+    let currentFilter = "all";
+    let currentQrFileName = "";
+    let pendingDeleteCard = null;
+    let isDeleting = false;
+    let isUploading = false;
+    let selectedUploadFile = null;
+    let uploadType = "client";
+    let toastTimer = null;
+
+    if (sessionStorage.getItem("swi_unlocked") !== "true") {
+      document.getElementById("lockScreen").classList.add("show");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function updateTokenPill() {
+      const pill = document.getElementById("tokenStatusPill");
+      if (cfg.token && cfg.token.trim()) {
+        pill.textContent = "✓ Direct Upload & Delete: Active";
+        pill.classList.add("ready");
+      } else {
+        pill.textContent = "🔑 Direct Upload/Delete: Setup Token";
+        pill.classList.remove("ready");
+      }
+    }
+
+    function unlockApp() {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === cfg.pin) {
+        sessionStorage.setItem("swi_unlocked", "true");
+        document.getElementById("lockScreen").classList.remove("show");
+        document.getElementById("pinInput").value = "";
+      } else {
+        alert("Galat PIN! Sahi password enter karein.");
+      }
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem("swi_unlocked");
+      document.getElementById("lockScreen").classList.add("show");
+    }
+
+    function openSettings() {
+      document.getElementById("setOwner").value = cfg.owner;
+      document.getElementById("setRepo").value = cfg.repo;
+      document.getElementById("setBase").value = cfg.baseUrl;
+      document.getElementById("setPin").value = cfg.pin;
+      document.getElementById("setToken").value = cfg.token || "";
+      document.getElementById("settingsModal").classList.add("show");
+    }
+
+    function saveSettings() {
+      let base = document.getElementById("setBase").value.trim();
+      if (!base.endsWith("/")) base += "/";
+      cfg = {
+        owner: document.getElementById("setOwner").value.trim() || DEFAULT_CFG.owner,
+        repo: document.getElementById("setRepo").value.trim() || DEFAULT_CFG.repo,
+        baseUrl: base,
+        pin: document.getElementById("setPin").value.trim() || "4554",
+        token: document.getElementById("setToken").value.trim()
+      };
+      localStorage.setItem("swi_cfg", JSON.stringify(cfg));
+      closeModal("settingsModal");
+      updateTokenPill();
+      showToast("Settings saved!");
+      loadRepoFiles();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function encodeGitHubPath(path) {
+      return path.split("/").map(encodeURIComponent).join("/");
+    }
+
+    function sanitizeSlug(raw) {
+      return String(raw || "")
+        .replace(/\.html?$/i, "")
+        .replace(/^demo[-_\s]*/i, "")
+        .trim()
+        .replace(/[\s_&+]+/g, "-")
+        .replace(/[^a-zA-Z0-9-]/g, "")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function getUploadFinalSlug() {
+      const baseSlug = sanitizeSlug(document.getElementById("uploadSlugInput").value);
+      if (!baseSlug) return "";
+      return uploadType === "demo" ? `demo-${baseSlug}` : baseSlug;
+    }
+
+    function openUploadModal() {
+      selectedUploadFile = null;
+      uploadType = "client";
+      document.getElementById("htmlFileInput").value = "";
+      document.getElementById("uploadSlugInput").value = "";
+      document.getElementById("dropzoneTitle").textContent = "HTML File Choose ya Drag & Drop Karein";
+      document.getElementById("dropzoneSub").textContent = "Sirf .html wedding invitation file select karein";
+      document.getElementById("typeClientBtn").classList.add("active");
+      document.getElementById("typeDemoBtn").classList.remove("active");
+      document.getElementById("publishUploadBtn").textContent = "🚀 Publish Live";
+      document.getElementById("cancelUploadBtn").disabled = false;
+
+      const hasToken = Boolean(cfg.token && cfg.token.trim());
+      document.getElementById("uploadWithTokenBox").style.display = hasToken ? "block" : "none";
+      document.getElementById("uploadNoTokenBox").style.display = hasToken ? "none" : "block";
+      document.getElementById("githubUploadFallback").href = `https://github.com/${cfg.owner}/${cfg.repo}/upload/main`;
+
+      updateUploadPreview();
+      document.getElementById("uploadModal").classList.add("show");
+    }
+
+    function setUploadType(type) {
+      uploadType = type;
+      document.getElementById("typeClientBtn").classList.toggle("active", type === "client");
+      document.getElementById("typeDemoBtn").classList.toggle("active", type === "demo");
+      updateUploadPreview();
+    }
+
+    function handleFileSelect(file) {
+      if (!file) return;
+      if (!/\.html?$/i.test(file.name)) {
+        alert("Please sirf .html invitation file select karein.");
+        return;
+      }
+      selectedUploadFile = file;
+      const kb = (file.size / 1024).toFixed(1);
+      document.getElementById("dropzoneTitle").textContent = `✓ ${file.name}`;
+      document.getElementById("dropzoneSub").textContent = `${kb} KB — change karne ke liye dobara click karein`;
+
+      const isDemoFile = /^demo[-_\s]/i.test(file.name);
+      setUploadType(isDemoFile ? "demo" : "client");
+
+      const cleanSlug = sanitizeSlug(file.name).toLowerCase();
+      document.getElementById("uploadSlugInput").value = cleanSlug;
+      updateUploadPreview();
+    }
+
+    function updateUploadPreview() {
+      const finalSlug = getUploadFinalSlug();
+      const previewEl = document.getElementById("uploadUrlPreview");
+      const warnEl = document.getElementById("overwriteWarn");
+      const btn = document.getElementById("publishUploadBtn");
+
+      if (!finalSlug) {
+        previewEl.textContent = `${cfg.baseUrl}...`;
+        warnEl.style.display = "none";
+        btn.disabled = true;
+        return;
+      }
+
+      const finalFileName = `${finalSlug}.html`;
+      previewEl.textContent = `${cfg.baseUrl}${finalSlug}`;
+
+      const exists = cards.some(c => !c.isDir && c.fileName.toLowerCase() === finalFileName.toLowerCase());
+      warnEl.style.display = exists ? "block" : "none";
+      btn.disabled = !selectedUploadFile || isUploading;
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          const commaIdx = res.indexOf(",");
+          resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error("File read nahi ho saki"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ghAuthHeaders() {
+      return {
+        "Authorization": `Bearer ${cfg.token.trim()}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+    }
+
+    async function executeUpload() {
+      if (!selectedUploadFile || isUploading) return;
+      const finalSlug = getUploadFinalSlug();
+      if (!finalSlug) {
+        alert("Valid link name enter karein (e.g. ali-fatima).");
+        return;
+      }
+
+      const fileName = `${finalSlug}.html`;
+      const encodedPath = encodeGitHubPath(fileName);
+      const btn = document.getElementById("publishUploadBtn");
+      const cancelBtn = document.getElementById("cancelUploadBtn");
+
+      isUploading = true;
+      btn.disabled = true;
+      cancelBtn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        const headers = await ghAuthHeaders();
+        const base64Content = await readFileAsBase64(selectedUploadFile);
+
+        // Check if file already exists to get SHA for smooth update/overwrite
+        let existingSha = null;
+        const checkRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}?t=${Date.now()}`, {
+          headers: { "Authorization": headers.Authorization, "Accept": headers.Accept }
+        });
+        if (checkRes.ok) {
+          const existingMeta = await checkRes.json();
+          if (existingMeta && existingMeta.sha) existingSha = existingMeta.sha;
+        }
+
+        const payload = {
+          message: existingSha
+            ? `Update ${fileName} via ShadiWeds Dashboard`
+            : `Upload ${fileName} via ShadiWeds Dashboard`,
+          content: base64Content
+        };
+        if (existingSha) payload.sha = existingSha;
+
+        const putRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `Upload failed (${putRes.status})`);
+        }
+
+        isUploading = false;
+        closeModal("uploadModal");
+        const liveUrl = `${cfg.baseUrl}${finalSlug}`;
+        try { await navigator.clipboard.writeText(liveUrl); } catch (_) {}
+        showToast(`✓ Published! Clean link copy ho gaya (1–2 min mein live hoga).`);
+        await loadRepoFiles();
+      } catch (e) {
+        isUploading = false;
+        btn.disabled = false;
+        cancelBtn.disabled = false;
+        btn.textContent = "🚀 Publish Live";
+        alert("Upload fail ho gaya: " + e.message + "\n\nCheck karein ke aap ke GitHub Token mein 'Contents: Read and write' permission on hai.");
+      }
+    }
+
+    // Drag & Drop handlers
+    (function initDropzone() {
+      const dz = document.getElementById("dropzone");
+      ["dragenter", "dragover"].forEach(ev => {
+        dz.addEventListener(ev, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(ev => {
+        dz.addEventListener(ev, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.remove("dragover");
+        });
+      });
+      dz.addEventListener("drop", e => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleFileSelect(file);
+      });
+    })();
+
+    async function loadRepoFiles() {
+      const listEl = document.getElementById("cardsList");
+      listEl.innerHTML = '<div class="empty">Loading your invitations from GitHub...</div>';
+      try {
+        const headers = cfg.token && cfg.token.trim()
+          ? { "Authorization": `Bearer ${cfg.token.trim()}`, "Accept": "application/vnd.github+json" }
+          : {};
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/?t=${Date.now()}`, { headers });
+        if (!res.ok) throw new Error("Repo not found");
+        const data = await res.json();
+
+        cards = data
+          .filter(item => {
+            const lower = item.name.toLowerCase();
+            if (item.type === "file") {
+              return lower.endsWith(".html") && !IGNORE_FILES.includes(lower);
+            }
+            if (item.type === "dir") {
+              return !lower.startsWith(".") && !IGNORE_DIRS.includes(lower);
+            }
+            return false;
+          })
+          .map(item => {
+            const isDir = item.type === "dir";
+            const isDemo = item.name.toLowerCase().startsWith("demo-") || item.name.toLowerCase() === "demo";
+            const slug = isDir ? item.name : item.name.replace(/\.html$/i, "");
+            const cleanTitle = slug
+              .replace(/^demo[-_]?/i, "")
+              .replace(/-invitation$/i, "")
+              .replace(/[-_]+/g, " ")
+              .trim() || slug;
+            return {
+              fileName: item.name,
+              path: item.path,
+              sha: item.sha,
+              slug,
+              title: cleanTitle,
+              type: isDemo ? "demo" : "client",
+              isDir,
+              url: `${cfg.baseUrl}${encodeURIComponent(slug)}`
+            };
+          });
+
+        document.getElementById("statTotal").textContent = cards.length;
+        document.getElementById("statClients").textContent = cards.filter(c => c.type === "client").length;
+        document.getElementById("statDemos").textContent = cards.filter(c => c.type === "demo").length;
+
+        renderCards();
+      } catch (e) {
+        listEl.innerHTML = '<div class="empty">Files load nahi ho sakein. Internet check karein ya Repo Settings verify karein.</div>';
+      }
+    }
+
+    function renderCards() {
+      const listEl = document.getElementById("cardsList");
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      filteredCards = cards.filter(c => {
+        const matchesTab = currentFilter === "all" || c.type === currentFilter;
+        const matchesSearch = c.title.toLowerCase().includes(q) || c.fileName.toLowerCase().includes(q);
+        return matchesTab && matchesSearch;
+      });
+
+      if (!filteredCards.length) {
+        listEl.innerHTML = '<div class="empty">Koi card nahi mila. Upar "⬆ Upload New" button se naya card publish karein.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filteredCards.map((c, idx) => `
+        <div class="card-row">
+          <div class="card-info">
+            <div class="card-title-line">
+              <span>${c.type === "demo" ? "✨" : "💍"}</span>
+              <span class="card-title">${escapeHtml(c.title)}</span>
+              <span class="tag ${c.type === "demo" ? "tag-demo" : "tag-client"}">
+                ${c.type === "demo" ? "Demo Sample" : "Client"}
+              </span>
+              <span class="tag tag-clean">${c.isDir ? "Folder" : "Clean Link"}</span>
+            </div>
+            <div class="card-url">${escapeHtml(c.url)}</div>
+          </div>
+
+          <div class="card-actions">
+            <a href="${escapeHtml(c.url)}" target="_blank" class="btn action-btn">👁 Open</a>
+            <button id="cp-${idx}" class="btn btn-gold action-btn" onclick="copyLinkByIdx(${idx})">📋 Copy Link</button>
+            <button id="msg-${idx}" class="btn action-btn" onclick="copyDeliveryNoteByIdx(${idx})">💌 Client Msg</button>
+            <button class="btn action-btn" onclick="openStickerQRByIdx(${idx})">👑 24K QR</button>
+            <button class="btn btn-green action-btn" onclick="shareWhatsAppByIdx(${idx})">💬 WhatsApp</button>
+            <button class="btn btn-danger-soft action-btn" onclick="openDeleteModalByIdx(${idx})" title="Delete from GitHub">🗑 Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openDeleteModalByIdx(idx) {
+      const c = filteredCards[idx];
+      if (!c) return;
+      pendingDeleteCard = c;
+
+      document.getElementById("delCardTitle").textContent = c.title;
+      document.getElementById("delCardPath").textContent = (c.isDir ? "Folder: " : "File: ") + c.path;
+      document.getElementById("delCardUrl").textContent = c.url;
+
+      const hasToken = Boolean(cfg.token && cfg.token.trim());
+      document.getElementById("delWithTokenBtns").style.display = hasToken ? "flex" : "none";
+      document.getElementById("delNoTokenBtns").style.display = hasToken ? "none" : "flex";
+      document.getElementById("delNoTokenNote").style.display = hasToken ? "none" : "block";
+
+      const ghType = c.isDir ? "tree" : "blob";
+      document.getElementById("githubDeleteFallback").href =
+        `https://github.com/${cfg.owner}/${cfg.repo}/${ghType}/main/${encodeGitHubPath(c.path)}`;
+
+      const btn = document.getElementById("confirmDeleteBtn");
+      btn.disabled = false;
+      btn.textContent = "🗑 Yes, Delete Permanently";
+      document.getElementById("cancelDeleteBtn").disabled = false;
+
+      document.getElementById("deleteModal").classList.add("show");
+    }
+
+    async function deleteSingleFile(path) {
+      const headers = await ghAuthHeaders();
+      const encodedPath = encodeGitHubPath(path);
+
+      const metaRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}?t=${Date.now()}`, {
+        headers: { "Authorization": headers.Authorization, "Accept": headers.Accept }
+      });
+      if (!metaRes.ok) {
+        const err = await metaRes.json().catch(() => ({}));
+        throw new Error(err.message || `File fetch failed (${metaRes.status})`);
+      }
+      const meta = await metaRes.json();
+
+      const delRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`, {
+        method: "DELETE",
+        headers,
+        body: JSON.stringify({
+          message: `Delete ${path} via ShadiWeds Dashboard`,
+          sha: meta.sha
+        })
+      });
+      if (!delRes.ok) {
+        const err = await delRes.json().catch(() => ({}));
+        throw new Error(err.message || `Delete failed (${delRes.status})`);
+      }
+    }
+
+    async function deleteFolderRecursive(dirPath) {
+      const headers = await ghAuthHeaders();
+      const encodedDir = encodeGitHubPath(dirPath);
+      const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedDir}?t=${Date.now()}`, {
+        headers: { "Authorization": headers.Authorization, "Accept": headers.Accept }
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `Folder read failed (${res.status})`);
+      }
+      const items = await res.json();
+      if (!Array.isArray(items)) return;
+
+      for (const item of items) {
+        if (item.type === "dir") {
+          await deleteFolderRecursive(item.path);
+        } else if (item.type === "file") {
+          await deleteSingleFile(item.path);
+        }
+      }
+    }
+
+    async function executeDelete() {
+      if (!pendingDeleteCard || isDeleting) return;
+      isDeleting = true;
+
+      const btn = document.getElementById("confirmDeleteBtn");
+      const cancelBtn = document.getElementById("cancelDeleteBtn");
+      btn.disabled = true;
+      cancelBtn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        if (pendingDeleteCard.isDir) {
+          await deleteFolderRecursive(pendingDeleteCard.path);
+        } else {
+          await deleteSingleFile(pendingDeleteCard.path);
+        }
+
+        const deletedName = pendingDeleteCard.title;
+        pendingDeleteCard = null;
+        isDeleting = false;
+        closeModal("deleteModal");
+        showToast(`✓ "${deletedName}" deleted! Live link 1–2 min mein band ho jayega.`);
+        await loadRepoFiles();
+      } catch (e) {
+        isDeleting = false;
+        btn.disabled = false;
+        cancelBtn.disabled = false;
+        btn.textContent = "🗑 Yes, Delete Permanently";
+        alert("Delete fail ho gaya: " + e.message + "\n\nCheck karein ke aap ke GitHub Token mein 'Contents: Read and write' permission on hai.");
+      }
+    }
+
+    function copyText(text, btnId, defaultLabel) {
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById(btnId);
+      btn.textContent = "✓ Copied!";
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
+    }
+
+    function copyLinkByIdx(idx) {
+      const c = filteredCards[idx];
+      if (!c) return;
+      copyText(c.url, `cp-${idx}`, "📋 Copy Link");
+    }
+
+    function copyDeliveryNoteByIdx(idx) {
+      const c = filteredCards[idx];
+      if (!c) return;
+      const msg = c.type === "demo"
+        ? `Assalam-o-Alaikum! ✨\nHere is your live preview demo (${c.title.toUpperCase()}) by ShadiWeds Invites:\n\n${c.url}\n\nPlease review the design and details, and let us know if you would like any changes before final delivery!`
+        : `Assalam-o-Alaikum! ✨\nThank you for choosing ShadiWeds Invites.\n\nYour custom digital wedding invitation (${c.title.toUpperCase()}) is ready and live at:\n${c.url}\n\nYou can share this link directly with your family and guests on WhatsApp or social media. Wishing you a blessed celebration!`;
+      copyText(msg, `msg-${idx}`, "💌 Client Msg");
+    }
+
+    function shareWhatsAppByIdx(idx) {
+      const c = filteredCards[idx];
+      if (!c) return;
+      const text = encodeURIComponent(`Assalam-o-Alaikum! ✨\nHere is the digital wedding invitation link for *${c.title.toUpperCase()}* by ShadiWeds Invites:\n\n${c.url}`);
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function make24KGold(ctx, x1, y1, x2, y2) {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, "#f7e094");
+      g.addColorStop(0.25, "#cfa038");
+      g.addColorStop(0.52, "#fff0b5");
+      g.addColorStop(0.78, "#b58520");
+      g.addColorStop(1, "#e8c264");
+      return g;
+    }
+
+    function drawStickerFrame(ctx, qrImg) {
+      ctx.clearRect(0, 0, 750, 1000);
+      const gold = make24KGold(ctx, 90, 90, 660, 910);
+
+      // Outer Sticker Die-Cut White Halo
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.25)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 105, 115, 540, 540, 56);
+      ctx.fill();
+
+      roundRect(ctx, 205, 680, 340, 104, 52);
+      ctx.fill();
+      ctx.restore();
+
+      // Inner White QR Box
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 121, 131, 508, 508, 44);
+      ctx.fill();
+
+      // Metallic 24K Gold Border around QR Sticker
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 8;
+      roundRect(ctx, 121, 131, 508, 508, 44);
+      ctx.stroke();
+
+      // Crisp QR Code
+      if (qrImg) {
+        ctx.drawImage(qrImg, 155, 165, 440, 440);
+      }
+
+      // Center 24K Gold Medallion with "SW" & "SHADIWEDS"
+      const cx = 375, cy = 385, r = 74;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.25)";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = make24KGold(ctx, cx - r, cy - r, cx + r, cy + r);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Light ivory/gold inner medallion face
+      ctx.fillStyle = "#fdf9ee";
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#c99b32";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 13, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // "SW" Monogram
+      ctx.fillStyle = make24KGold(ctx, cx - 44, cy - 30, cx + 44, cy + 15);
+      ctx.font = "bold 46px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SW", cx, cy - 8);
+
+      // "SHADIWEDS" label inside medallion
+      ctx.fillStyle = "#8a6312";
+      ctx.font = "bold 11px Arial, sans-serif";
+      ctx.fillText("SHADIWEDS", cx, cy + 28);
+
+      // Bottom "SCAN ME" 24K Gold Pill Sticker
+      ctx.fillStyle = make24KGold(ctx, 218, 692, 532, 772);
+      roundRect(ctx, 218, 692, 314, 80, 40);
+      ctx.fill();
+
+      ctx.fillStyle = "#1d1709";
+      ctx.font = "bold 34px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SCAN ME", 375, 733);
+    }
+
+    function openStickerQRByIdx(idx) {
+      const c = filteredCards[idx];
+      if (!c) return;
+      currentQrFileName = c.slug + "-24K-SW-QR.png";
+      document.getElementById("qrCardTitle").textContent = c.title.toUpperCase();
+      const canvas = document.getElementById("stickerCanvas");
+      const ctx = canvas.getContext("2d");
+      drawStickerFrame(ctx, null);
+      document.getElementById("qrModal").classList.add("show");
+
+      const qrImg = new Image();
+      qrImg.crossOrigin = "anonymous";
+      qrImg.onload = function () {
+        drawStickerFrame(ctx, qrImg);
+      };
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&ecc=H&color=151515&bgcolor=ffffff&data=${encodeURIComponent(c.url)}`;
+    }
+
+    function downloadStickerQR() {
+      const canvas = document.getElementById("stickerCanvas");
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = currentQrFileName;
+      a.click();
+    }
+
+    updateTokenPill();
+    loadRepoFiles();
+  </script>
+</body>
+</html>
