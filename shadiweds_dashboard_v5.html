@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ShadiWeds Invites • Dashboard v5</title>
+  <!-- Google Fonts: Cinzel for royal headings, Plus Jakarta Sans for crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js CDN for 24K Gold SW QR Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#051c14',
+            emeraldCard: '#08291e',
+            emeraldLight: '#0d382a',
+            goldBase: '#d4af37',
+            goldBright: '#f3d778',
+            goldDark: '#a67c1e',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-deep: #051c14;
+      --bg-card: rgba(8, 41, 30, 0.78);
+      --gold: #d4af37;
+      --gold-bright: #f3d778;
+      --gold-dark: #a67c1e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(13, 56, 42, 0.85), transparent 50%),
+        linear-gradient(180deg, #051c14 0%, #04150f 100%);
+      color: #f4efe1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(13, 56, 42, 0.72), rgba(5, 28, 20, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.48);
+    }
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #f3d778 0%, #d4af37 52%, #a67c1e 100%);
+      color: #051c14;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-gradient-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4);
+    }
+
+    .gold-gradient-btn:active {
+      transform: scale(0.97);
+    }
+
+    .emerald-btn {
+      background: rgba(13, 56, 42, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #f3e6c4;
+      transition: all 0.15s ease;
+    }
+
+    .emerald-btn:hover {
+      background: rgba(20, 78, 59, 0.92);
+      border-color: rgba(243, 215, 120, 0.55);
+    }
+
+    .emerald-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fff1be 0%, #f3d778 45%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(166, 124, 30, 0.18));
+      border-color: #d4af37 !important;
+      color: #f3d778 !important;
+    }
+
+    .dur-pill-active {
+      background: linear-gradient(135deg, #f3d778, #d4af37);
+      color: #051c14 !important;
+      border-color: #f3d778 !important;
+      font-weight: 700;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04150f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+
+    .modal-backdrop {
+      background: rgba(2, 12, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== PIN LOCK OVERLAY ==================== -->
+  <div id="pinOverlay" class="hidden fixed inset-0 z-[95] modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-sm p-6 text-center border border-goldBase/40 animate-fade-up">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emeraldLight/80 border border-goldBase/50 flex items-center justify-center text-2xl">
+        🔒
+      </div>
+      <h2 class="font-cinzel text-xl font-bold gold-text-gradient tracking-wider">DASHBOARD LOCKED</h2>
+      <p class="text-xs text-emerald-200/75 mt-1 mb-5">ShadiWeds Dashboard unlock karne ke liye apna PIN darj karein</p>
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="••••"
+        class="w-full text-center tracking-[0.5em] text-xl font-bold bg-emeraldDeep/90 border border-goldBase/40 rounded-xl px-4 py-3 text-goldBright focus:outline-none focus:border-goldBright mb-3"
+      />
+      <p id="pinError" class="text-xs text-rose-400 mb-3 hidden">Ghalat PIN! Dobara koshish karein.</p>
+      <button id="pinUnlockBtn" class="w-full gold-gradient-btn rounded-xl py-3 text-sm tracking-wide">
+        UNLOCK DASHBOARD
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
+
+    <!-- HEADER -->
+    <header class="text-center mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldCard/90 border border-goldBase/40 mb-3 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+        <span class="font-cinzel text-[11px] sm:text-xs font-bold tracking-[0.22em] text-goldBright">SHADIWEDS INVITES • v5</span>
+      </div>
+      <h1 class="font-cinzel text-2xl sm:text-4xl font-extrabold tracking-wide gold-text-gradient leading-tight">
+        CLIENT &amp; DEMO INVITATION LINKS
+      </h1>
+      <p class="text-xs sm:text-sm text-emerald-100/75 max-w-2xl mx-auto mt-2 leading-relaxed">
+        Bina GitHub khole yahin se Bulk Upload, Expiry Links, Theme Tags, 24K Gold SW QR aur Delete — sab ek hi jagah
+      </p>
+    </header>
+
+    <!-- STATS + LIVE STATUS -->
+    <section class="mb-5">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-3">
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Total Published</div>
+          <div id="statTotal" class="font-cinzel text-2xl sm:text-3xl font-bold text-goldBright mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Client Invitations</div>
+          <div id="statClients" class="font-cinzel text-2xl sm:text-3xl font-bold text-emerald-300 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Demo Samples</div>
+          <div id="statDemos" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Status Pill Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emeraldCard/70 border border-goldBase/20">
+        <div id="tokenStatusBadge" class="inline-flex items-center gap-2 text-xs font-semibold">
+          <!-- Populated by JS -->
+        </div>
+        <div class="text-[11px] text-emerald-200/65 font-mono truncate max-w-full">
+          <span id="repoBadgeText">shadiwedsinvites/shadiwedsinvites.github.io</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROLS & ACTION BUTTONS -->
+    <section class="glass-card rounded-2xl p-3.5 sm:p-4 mb-5 space-y-3">
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-goldBase/80 text-sm">🔍</span>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Client, demo, ya Theme 01–20 search karein..."
+          class="w-full bg-emeraldDeep/85 border border-goldBase/30 rounded-xl pl-10 pr-10 py-3 text-sm text-emerald-50 placeholder-emerald-200/45 focus:outline-none focus:border-goldBright transition"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-emerald-200/60 hover:text-goldBright text-sm px-1.5 py-0.5">✕</button>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+        <button id="btnOpenUpload" class="col-span-2 sm:col-span-1 gold-gradient-btn rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span>⬆</span><span>Upload New</span>
+        </button>
+        <button id="btnOpenSettings" class="emerald-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>⚙</span><span>Repo Settings</span>
+        </button>
+        <button id="btnOpenThemes" class="emerald-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>🏷</span><span>Manage Themes</span>
+        </button>
+        <button id="btnRefresh" class="emerald-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>↻</span><span>Refresh</span>
+        </button>
+        <button id="btnLock" class="emerald-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>🔒</span><span>Lock</span>
+        </button>
+      </div>
+
+      <!-- Filter Tabs + Theme Filter Dropdown -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t border-goldBase/15">
+        <div class="grid grid-cols-3 sm:flex gap-2">
+          <button data-filter="all" class="filter-tab tab-active rounded-xl px-3 py-2 text-xs font-semibold border border-goldBase/25 text-emerald-100/80 transition">
+            All Cards
+          </button>
+          <button data-filter="client" class="filter-tab rounded-xl px-3 py-2 text-xs font-semibold border border-goldBase/25 text-emerald-100/80 transition">
+            💍 Client Cards
+          </button>
+          <button data-filter="demo" class="filter-tab rounded-xl px-3 py-2 text-xs font-semibold border border-goldBase/25 text-emerald-100/80 transition">
+            ✨ Demo Samples
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="themeFilterSelect" class="text-[11px] text-emerald-200/70 whitespace-nowrap">Theme Filter:</label>
+          <select id="themeFilterSelect" class="flex-1 sm:w-48 bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3 py-2 text-xs text-goldBright focus:outline-none focus:border-goldBright">
+            <option value="all">All Themes</option>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS GRID / LOADING / EMPTY STATE -->
+    <main id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+      <!-- Cards rendered dynamically -->
+    </main>
+
+    <!-- EMPTY / ERROR STATE BOX -->
+    <div id="stateMessageBox" class="hidden glass-card rounded-2xl p-8 text-center mt-4">
+      <div id="stateIcon" class="text-4xl mb-2">✨</div>
+      <h3 id="stateTitle" class="font-cinzel text-lg font-bold text-goldBright">Loading...</h3>
+      <p id="stateDesc" class="text-xs sm:text-sm text-emerald-200/75 mt-1 max-w-md mx-auto"></p>
+      <button id="stateRetryBtn" class="hidden mt-4 gold-gradient-btn rounded-xl px-5 py-2.5 text-xs">Dobara Try Karein</button>
+    </div>
+
+  </div>
+
+  <!-- ==================== MODAL 1: BULK UPLOAD ==================== -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card rounded-t-3xl sm:rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col border border-goldBase/40 animate-fade-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-goldBase/20">
+        <div>
+          <h2 class="font-cinzel text-base sm:text-lg font-bold text-goldBright">⬆ BULK UPLOAD INVITATIONS</h2>
+          <p class="text-[11px] text-emerald-200/70">1 se 20 HTML files ek saath select ya drag &amp; drop karein</p>
+        </div>
+        <button data-close="uploadModal" class="w-9 h-9 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 text-emerald-100 hover:text-goldBright">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Dropzone -->
+        <div id="dropZone" class="border-2 border-dashed border-goldBase/40 hover:border-goldBright rounded-2xl p-6 text-center cursor-pointer bg-emeraldDeep/50 transition">
+          <input id="fileInput" type="file" accept=".html,text/html" multiple class="hidden" />
+          <div class="text-3xl mb-2">📂</div>
+          <p class="text-sm font-semibold text-goldBright">HTML Files Choose ya Drag &amp; Drop Karein</p>
+          <p class="text-xs text-emerald-200/65 mt-1">Demo files khud detect ho jayengi • Max 20 files ek saath</p>
+        </div>
+
+        <!-- Auto Lock Option -->
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-emeraldDeep/70 border border-goldBase/25 cursor-pointer">
+          <input id="autoLockDemosCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#d4af37]" />
+          <div>
+            <div class="text-xs sm:text-sm font-semibold text-goldBright">🔒 Auto-inject Smart Expiry Lock on Demo files (Recommended)</div>
+            <div class="text-[11px] text-emerald-200/65 mt-0.5">Sirf Demo Sample files par lock lagega — Client Cards hamesha clean aur bina expiry ke rahenge.</div>
+          </div>
+        </label>
+
+        <!-- Queued Files List -->
+        <div id="uploadQueueContainer" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs text-emerald-200/80">
+            <span id="uploadQueueCount" class="font-semibold text-goldBright">0 Files Selected</span>
+            <button id="clearQueueBtn" class="text-rose-300 hover:text-rose-200 underline">Clear All</button>
+          </div>
+          <div id="uploadQueueList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Upload Progress -->
+        <div id="uploadProgressBox" class="hidden space-y-2 p-3 rounded-xl bg-emeraldDeep/80 border border-goldBase/30">
+          <div class="flex justify-between text-xs">
+            <span id="uploadProgressLabel" class="text-goldBright font-semibold">Uploading...</span>
+            <span id="uploadProgressPct" class="text-emerald-200 font-mono">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-emeraldCard rounded-full overflow-hidden">
+            <div id="uploadProgressBar" class="h-full bg-gradient-to-r from-goldDark via-goldBase to-goldBright transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-goldBase/20 flex gap-2.5">
+        <button data-close="uploadModal" class="flex-1 emerald-btn rounded-xl py-3 text-xs sm:text-sm font-semibold">Cancel</button>
+        <button id="btnStartUpload" class="flex-[2] gold-gradient-btn rounded-xl py-3 text-xs sm:text-sm disabled:opacity-50" disabled>
+          Publish Live to GitHub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: REPO SETTINGS ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92vh] flex flex-col border border-goldBase/40 animate-fade-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-goldBase/20">
+        <div>
+          <h2 class="font-cinzel text-base sm:text-lg font-bold text-goldBright">⚙ REPO &amp; TOKEN SETTINGS</h2>
+          <p class="text-[11px] text-emerald-200/70">Saari settings sirf aap ke device mein save hoti hain</p>
+        </div>
+        <button data-close="settingsModal" class="w-9 h-9 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 text-emerald-100 hover:text-goldBright">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-emerald-200/80 mb-1">GitHub Username (Owner)</label>
+            <input id="cfgOwner" type="text" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200/80 mb-1">Repository Name</label>
+            <input id="cfgRepo" type="text" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-emerald-200/80 mb-1">Branch</label>
+            <input id="cfgBranch" type="text" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200/80 mb-1">WhatsApp Number (923...)</label>
+            <input id="cfgWhatsapp" type="text" placeholder="923076649600" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-emerald-200/80 mb-1">GitHub Personal Access Token (PAT)</label>
+          <input id="cfgToken" type="password" placeholder="github_pat_... (khali chhor dein agar sirf dekhna ho)" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+          <div id="tokenUrlWarning" class="hidden mt-2 p-2.5 rounded-xl bg-rose-950/80 border border-rose-500/50 text-xs text-rose-200 leading-relaxed">
+            ⚠️ Aap ne website link paste kar diya hai! GitHub Token <b>github_pat_</b> ya <b>ghp_</b> se shuru hota hai, <b>https://</b> se nahi.
+          </div>
+          <p class="text-[11px] text-emerald-200/60 mt-1">Direct Upload/Delete aur 1-Click Lock ke liye Token mein <b>Contents: Read and write</b> permission on honi chahiye.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs text-emerald-200/80 mb-1">Dashboard Lock PIN (Default: 2026)</label>
+          <input id="cfgPin" type="text" inputmode="numeric" maxlength="8" placeholder="2026" class="w-full bg-emeraldDeep/90 border border-goldBase/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldBright" />
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-goldBase/20 flex gap-2.5">
+        <button data-close="settingsModal" class="flex-1 emerald-btn rounded-xl py-3 text-xs sm:text-sm font-semibold">Cancel</button>
+        <button id="btnSaveSettings" class="flex-[2] gold-gradient-btn rounded-xl py-3 text-xs sm:text-sm">Save &amp; Reload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: MANAGE THEMES (01–20) & SYNC ==================== -->
+  <div id="themesModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card rounded-t-3xl sm:rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col border border-goldBase/40 animate-fade-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-goldBase/20">
+        <div>
+          <h2 class="font-cinzel text-base sm:text-lg font-bold text-goldBright">🏷 PRIVATE THEMES (01 – 20)</h2>
+          <p class="text-[11px] text-emerald-200/70">Ye names sirf aap ko nazar aayenge — GitHub ya customer link par kabhi show nahi honge</p>
+        </div>
+        <button data-close="themesModal" class="w-9 h-9 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 text-emerald-100 hover:text-goldBright">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Laptop <-> Mobile Sync Box -->
+        <div class="p-3.5 rounded-2xl bg-emeraldDeep/80 border border-goldBase/30 space-y-2.5">
+          <div class="text-xs font-semibold text-goldBright">🔄 Laptop ↔ Mobile Theme Sync (5 Seconds)</div>
+          <p class="text-[11px] text-emerald-200/70">Laptop par tags laga kar Sync Code copy karein, WhatsApp par khud ko bhejein, aur mobile par Import kar lein.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnCopySyncCode" class="emerald-btn rounded-xl px-3.5 py-2 text-xs font-semibold">📋 Copy Sync Code</button>
+            <button id="btnToggleImportSync" class="emerald-btn rounded-xl px-3.5 py-2 text-xs font-semibold">📥 Import Sync Code</button>
+          </div>
+          <div id="importSyncBox" class="hidden pt-2 space-y-2">
+            <textarea id="importSyncInput" rows="3" placeholder="Yahan apna Sync Code paste karein..." class="w-full bg-emeraldCard border border-goldBase/35 rounded-xl p-2.5 text-xs text-emerald-50 font-mono focus:outline-none focus:border-goldBright"></textarea>
+            <button id="btnApplySyncCode" class="gold-gradient-btn rounded-xl px-4 py-2 text-xs">Apply Sync Code</button>
+          </div>
+        </div>
+
+        <!-- 20 Editable Theme Slots -->
+        <div id="themesEditorGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-goldBase/20 flex gap-2.5">
+        <button data-close="themesModal" class="flex-1 emerald-btn rounded-xl py-3 text-xs sm:text-sm font-semibold">Close</button>
+        <button id="btnSaveThemes" class="flex-[2] gold-gradient-btn rounded-xl py-3 text-xs sm:text-sm">Save Theme Names</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: 24K GOLD SW QR GENERATOR ==================== -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card rounded-t-3xl sm:rounded-2xl w-full max-w-md max-h-[94vh] flex flex-col border border-goldBase/40 animate-fade-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-goldBase/20">
+        <div>
+          <h2 class="font-cinzel text-base font-bold text-goldBright">✨ 24K GOLD SW QR CODE</h2>
+          <p id="qrCardSubtitle" class="text-[11px] text-emerald-200/70 truncate max-w-[240px]"></p>
+        </div>
+        <button data-close="qrModal" class="w-9 h-9 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 text-emerald-100 hover:text-goldBright">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-center">
+        <!-- Demo QR Expiry Selector -->
+        <div id="qrExpiryControl" class="hidden p-3 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 text-left">
+          <div class="text-[11px] text-emerald-200/80 mb-2 font-semibold">QR Link Type (Demo):</div>
+          <div class="grid grid-cols-5 gap-1.5" id="qrModeButtons">
+            <button data-qrmode="clean" class="qr-mode-btn rounded-lg py-1.5 text-[11px] border border-goldBase/30 text-emerald-100">Clean</button>
+            <button data-qrmode="6" class="qr-mode-btn rounded-lg py-1.5 text-[11px] border border-goldBase/30 text-emerald-100">6h</button>
+            <button data-qrmode="12" class="qr-mode-btn rounded-lg py-1.5 text-[11px] border border-goldBase/30 text-emerald-100">12h</button>
+            <button data-qrmode="24" class="qr-mode-btn rounded-lg py-1.5 text-[11px] border border-goldBase/30 text-emerald-100">24h</button>
+            <button data-qrmode="48" class="qr-mode-btn rounded-lg py-1.5 text-[11px] border border-goldBase/30 text-emerald-100">48h</button>
+          </div>
+        </div>
+
+        <!-- Hidden raw QR container for qrcode.js -->
+        <div id="qrHiddenHelper" class="hidden"></div>
+
+        <!-- Rendered 600x600 High-Res Luxury Canvas -->
+        <div class="flex justify-center">
+          <canvas id="qrCanvas" width="600" height="600" class="w-full max-w-[290px] h-auto rounded-2xl border border-goldBase/40 shadow-2xl"></canvas>
+        </div>
+
+        <p id="qrEncodedUrlPreview" class="text-[10px] font-mono text-emerald-200/60 break-all px-2"></p>
+      </div>
+
+      <div class="p-4 border-t border-goldBase/20 flex gap-2.5">
+        <button data-close="qrModal" class="flex-1 emerald-btn rounded-xl py-3 text-xs sm:text-sm font-semibold">Close</button>
+        <button id="btnDownloadQr" class="flex-[2] gold-gradient-btn rounded-xl py-3 text-xs sm:text-sm">⬇ Download 24K QR PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: DELETE CONFIRMATION ==================== -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-sm p-5 border border-rose-500/40 animate-fade-up">
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-xl">🗑</div>
+        <h3 class="font-cinzel text-base font-bold text-rose-300">PERMANENTLY DELETE?</h3>
+        <p class="text-xs text-emerald-100/80 mt-2 leading-relaxed">
+          Kya aap waqai <span id="deleteFileNameLabel" class="font-mono text-goldBright font-semibold"></span> ko GitHub se permanently delete karna chahte hain?
+        </p>
+      </div>
+      <div class="flex gap-2.5 mt-5">
+        <button data-close="deleteModal" class="flex-1 emerald-btn rounded-xl py-2.5 text-xs font-semibold">Cancel</button>
+        <button id="btnConfirmDelete" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl py-2.5 text-xs transition">Haan, Delete Karein</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // ==================== CONSTANTS & STORAGE KEYS ====================
+      const STORAGE_KEYS = {
+        CONFIG: 'sw_v5_config',
+        THEMES: 'sw_v5_theme_names',
+        FILE_TAGS: 'sw_v5_file_tags',
+        LOCKED_FILES: 'sw_v5_locked_files',
+        LAST_DURATION: 'sw_v5_last_duration',
+      };
+
+      const DEFAULT_CONFIG = {
+        owner: 'shadiwedsinvites',
+        repo: 'shadiwedsinvites.github.io',
+        branch: 'main',
+        whatsapp: '923076649600',
+        token: '',
+        pin: '2026',
+      };
+
+      // Shared internal secret salt used identically by Dashboard & Injected Lock Script
+      const SW_LOCK_SALT = 'SW_ROYAL_V5_92307_MUGHAL_SALT_2026';
+
+      // ==================== STATE ====================
+      let state = {
+        config: loadConfig(),
+        themeNames: loadThemeNames(),
+        fileTags: loadJson(STORAGE_KEYS.FILE_TAGS, {}),
+        lockedFiles: loadJson(STORAGE_KEYS.LOCKED_FILES, {}),
+        lastDuration: Number(localStorage.getItem(STORAGE_KEYS.LAST_DURATION)) || 12,
+        files: [],
+        activeFilter: 'all',
+        activeThemeFilter: 'all',
+        searchQuery: '',
+        uploadQueue: [],
+        pendingDeleteFile: null,
+        qrTargetFile: null,
+        qrMode: '12',
+      };
+
+      // ==================== HELPERS: STORAGE & UTF-8 BASE64 ====================
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
+      }
+
+      function loadConfig() {
+        const saved = loadJson(STORAGE_KEYS.CONFIG, {});
+        return { ...DEFAULT_CONFIG, ...saved };
+      }
+
+      function loadThemeNames() {
+        const saved = loadJson(STORAGE_KEYS.THEMES, {});
+        const result = {};
+        for (let i = 1; i <= 20; i++) {
+          const id = String(i).padStart(2, '0');
+          result[id] = typeof saved[id] === 'string' ? saved[id] : '';
+        }
+        return result;
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      // ==================== SHARED TAMPER-PROOF SIGNATURE ====================
+      // Normalizes filename (strips path & optional .html, lowercases) so both
+      // /demo-ali.html and /demo-ali verify identically.
+      function normalizeLockName(filename) {
+        let name = String(filename || '').split('/').pop().split('?')[0].split('#')[0];
+        try { name = decodeURIComponent(name); } catch {}
+        return name.trim().toLowerCase().replace(/\.html$/i, '');
+      }
+
+      // Pure JS dual 32-bit FNV-1a hash with fixed internal secret salt
+      function computeSwSignature(filename, payload) {
+        const norm = normalizeLockName(filename);
+        const input = SW_LOCK_SALT + '|' + norm + '|' + String(payload);
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < input.length; i++) {
+          const c = input.charCodeAt(i);
+          h1 ^= c;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (c + i);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        const p1 = (h1 >>> 0).toString(36).padStart(7, '0');
+        const p2 = (h2 >>> 0).toString(36).padStart(7, '0');
+        return (p1 + p2).slice(0, 12);
+      }
+
+      function getCleanFileUrl(filename) {
+        const owner = state.config.owner.trim();
+        return `https://${owner}.github.io/${encodeURIComponent(filename)}`;
+      }
+
+      function getSignedExpiryUrl(filename, hours) {
+        const expiryMs = Date.now() + Number(hours) * 3600 * 1000;
+        const payload = expiryMs.toString(36);
+        const sig = computeSwSignature(filename, payload);
+        return `${getCleanFileUrl(filename)}?e=${payload}.${sig}`;
+      }
+
+      function getSignedOwnerUrl(filename) {
+        const sig = computeSwSignature(filename, 'owner');
+        return `${getCleanFileUrl(filename)}?e=owner.${sig}`;
+      }
+
+      // ==================== SMART EXPIRY LOCK SCRIPT BUILDER ====================
+      function buildExpiryLockScript() {
+        const wa = (state.config.whatsapp || DEFAULT_CONFIG.whatsapp).replace(/\D/g, '');
+        return `<script id="sw-expiry-lock-v5">
+(function(){
+  var SALT = ${JSON.stringify(SW_LOCK_SALT)};
+  var WA = ${JSON.stringify(wa)};
+  function normName(p){
+    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
+    try{ n = decodeURIComponent(n); }catch(e){}
+    return n.trim().toLowerCase().replace(/\\.html$/i,'');
+  }
+  function sign(fn, payload){
+    var s = SALT + '|' + normName(fn) + '|' + String(payload);
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for(var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
+    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
+    return (p1+p2).slice(0,12);
+  }
+  function silenceMedia(){
+    try{
+      var els = document.querySelectorAll('audio,video');
+      for(var i=0;i<els.length;i++){ els[i].pause(); els[i].muted=true; els[i].currentTime=0; }
+    }catch(e){}
+  }
+  function showExpired(){
+    silenceMedia();
+    if(document.getElementById('sw-exp-overlay')) return;
+    var strip = document.getElementById('sw-exp-strip');
+    if(strip) strip.remove();
+    var ov = document.createElement('div');
+    ov.id = 'sw-exp-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
+    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
+      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
+      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
+      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
+      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(ov);
+    setInterval(silenceMedia, 1000);
+  }
+  function showOwnerPill(){
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483646;background:rgba(5,28,20,0.92);border:1px solid #d4af37;color:#f3d778;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.4);';
+    p.innerHTML = '<span>👑 Owner Preview Mode</span><button style="background:none;border:none;color:#f3d778;cursor:pointer;font-weight:700;font-size:12px;padding:0 2px;">✕</button>';
+    p.querySelector('button').onclick = function(){ p.remove(); };
+    document.body.appendChild(p);
+  }
+  function showCountdown(expiryMs){
+    var strip = document.createElement('div');
+    strip.id = 'sw-exp-strip';
+    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.94);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;backdrop-filter:blur(8px);';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
+    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
+    document.body.appendChild(strip);
+    var timerEl = document.getElementById('sw-cd-timer');
+    function tick(){
+      var diff = expiryMs - Date.now();
+      if(diff <= 0){ showExpired(); return; }
+      var hrs = Math.floor(diff / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
+      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+  function run(){
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('e');
+    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
+    var parts = raw.split('.');
+    var payload = parts[0], sig = parts[1];
+    var expected = sign(window.location.pathname, payload);
+    if(sig !== expected){ showExpired(); return; }
+    if(payload === 'owner'){ showOwnerPill(); return; }
+    var expiryMs = parseInt(payload, 36);
+    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
+    showCountdown(expiryMs);
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+<\/script>`;
+      }
+
+      function injectExpiryLockIntoHtml(htmlContent) {
+        // Remove any previous sw-expiry-lock script block cleanly
+        let cleaned = htmlContent.replace(/<script\s+id=["']sw-expiry-lock[^"']*["'][\s\S]*?<\/script>\s*/gi, '');
+        const lockScript = buildExpiryLockScript();
+        if (/<\/head>/i.test(cleaned)) {
+          return cleaned.replace(/<\/head>/i, lockScript + '\n</head>');
+        }
+        if (/<body[^>]*>/i.test(cleaned)) {
+          return cleaned.replace(/<body[^>]*>/i, (m) => m + '\n' + lockScript);
+        }
+        return lockScript + '\n' + cleaned;
+      }
+
+      // ==================== UI HELPERS: TOAST & CLIPBOARD ====================
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const colors = {
+          success: 'bg-emeraldCard/95 border-goldBase/60 text-goldBright',
+          error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+          info: 'bg-emeraldDeep/95 border-emerald-400/50 text-emerald-100',
+        };
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md animate-fade-up ${colors[type] || colors.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      async function copyText(text, successMsg = 'Copied to clipboard!') {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg, 'success');
+            return true;
+          }
+        } catch {}
+        // Fallback for iframes / mobile browsers
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) {
+            showToast(successMsg, 'success');
+            return true;
+          }
+        } catch {}
+        showToast('Copy nahi ho saka — browser permission check karein.', 'error');
+        return false;
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      // ==================== FILE CLASSIFICATION & FORMATTING ====================
+      function isSystemFile(filename) {
+        const lower = filename.toLowerCase();
+        if (!lower.endsWith('.html')) return true;
+        if (lower === 'index.html' || lower === 'readme.md') return true;
+        if (lower.includes('dashboard') || lower.includes('studio')) return true;
+        return false;
+      }
+
+      function isDemoFilename(filename) {
+        const lower = filename.toLowerCase();
+        return lower.startsWith('demo') || lower.includes('demo-');
+      }
+
+      function formatTitleFromFilename(filename) {
+        return filename
+          .replace(/\.html$/i, '')
+          .replace(/^demo[-_]?/i, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase())
+          .trim() || filename;
+      }
+
+      function getThemeDisplayLabel(themeId) {
+        if (!themeId) return '';
+        const custom = state.themeNames[themeId];
+        return custom ? `Theme ${themeId} • ${custom}` : `Theme ${themeId}`;
+      }
+
+      // ==================== GITHUB REST API ====================
+      function getGithubHeaders(includeContentType = false) {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (state.config.token && state.config.token.trim()) {
+          headers.Authorization = `Bearer ${state.config.token.trim()}`;
+        }
+        if (includeContentType) {
+          headers['Content-Type'] = 'application/json';
+        }
+        return headers;
+      }
+
+      async function fetchRepoFiles() {
+        const { owner, repo, branch } = state.config;
+        updateStatusBar();
+        showStateMessage('⏳', 'GitHub Se Cards Load Ho Rahe Hain...', `${owner}/${repo} (${branch})`, false);
+        document.getElementById('cardsContainer').innerHTML = '';
+
+        try {
+          const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+          const res = await fetch(url, { headers: getGithubHeaders() });
+
+          if (!res.ok) {
+            let errMsg = `GitHub API Error (${res.status})`;
+            try {
+              const errData = await res.json();
+              if (errData && errData.message) errMsg = errData.message;
+            } catch {}
+            if (res.status === 401) {
+              errMsg = 'GitHub Token invalid ya expire ho gaya hai. ⚙ Repo Settings mein token check ya clear karein.';
+            } else if (res.status === 403) {
+              errMsg = 'GitHub rate limit ya permission issue. ⚙ Repo Settings mein apna sahi Token lagayein.';
+            } else if (res.status === 404) {
+              errMsg = 'Repo ya branch nahi mili. ⚙ Repo Settings mein Username aur Repo name check karein.';
+            }
+            throw new Error(errMsg);
+          }
+
+          const items = await res.json();
+          if (!Array.isArray(items)) throw new Error('Repo contents read nahi ho sake.');
+
+          state.files = items
+            .filter((item) => item.type === 'file' && !isSystemFile(item.name))
+            .map((item) => ({
+              name: item.name,
+              path: item.path,
+              sha: item.sha,
+              size: item.size,
+              isDemo: isDemoFilename(item.name),
+              title: formatTitleFromFilename(item.name),
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+          renderStats();
+          populateThemeFilterDropdown();
+          renderCards();
+        } catch (err) {
+          state.files = [];
+          renderStats();
+          showStateMessage('⚠️', 'Files Load Nahi Ho Sakein', err.message, true);
+        }
+      }
+
+      async function getExistingFileSha(filename) {
+        const { owner, repo, branch } = state.config;
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(filename)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+        const res = await fetch(url, { headers: getGithubHeaders() });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && data.sha ? data.sha : null;
+      }
+
+      async function putFileToGithub(filename, htmlContent, commitMessage) {
+        if (!state.config.token) {
+          throw new Error('Pehle ⚙ Repo Settings mein apna GitHub Token lagayein.');
+        }
+        const { owner, repo, branch } = state.config;
+        const existingSha = await getExistingFileSha(filename);
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(filename)}`;
+        const body = {
+          message: commitMessage,
+          content: utf8ToBase64(htmlContent),
+          branch: branch,
+        };
+        if (existingSha) body.sha = existingSha;
+
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: getGithubHeaders(true),
+          body: JSON.stringify(body),
+        });
+
+        if (!res.ok) {
+          let msg = `Upload fail (${res.status})`;
+          try {
+            const data = await res.json();
+            if (data && data.message) msg = data.message;
+          } catch {}
+          if (msg.toLowerCase().includes('resource not accessible')) {
+            msg = "Resource not accessible: Token mein 'Only select repositories' -> 'Contents: Read and write' on karein.";
+          }
+          throw new Error(msg);
+        }
+        return await res.json();
+      }
+
+      async function injectLockOnExistingDemo(fileObj, btnEl) {
+        if (!state.config.token) {
+          showToast('1-Click Lock ke liye ⚙ Repo Settings mein GitHub Token lagayein.', 'error');
+          return;
+        }
+        const originalText = btnEl.innerHTML;
+        btnEl.disabled = true;
+        btnEl.innerHTML = '⏳ Locking...';
+
+        try {
+          const { owner, repo, branch } = state.config;
+          const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(fileObj.name)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+          const res = await fetch(url, { headers: getGithubHeaders() });
+          if (!res.ok) throw new Error(`File fetch fail (${res.status})`);
+          const data = await res.json();
+          const rawHtml = base64ToUtf8(data.content || '');
+          const lockedHtml = injectExpiryLockIntoHtml(rawHtml);
+
+          await putFileToGithub(fileObj.name, lockedHtml, `Inject v5 Expiry Lock on ${fileObj.name}`);
+          state.lockedFiles[fileObj.name] = Date.now();
+          saveJson(STORAGE_KEYS.LOCKED_FILES, state.lockedFiles);
+          showToast(`🔒 ${fileObj.name} par Smart Expiry Lock lag gaya! (1–2 min mein live hoga)`, 'success');
+          await fetchRepoFiles();
+        } catch (err) {
+          showToast(`Lock fail: ${err.message}`, 'error');
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalText;
+        }
+      }
+
+      async function deleteFileFromGithub(fileObj) {
+        if (!state.config.token) {
+          showToast('Delete karne ke liye ⚙ Repo Settings mein GitHub Token lagayein.', 'error');
+          return;
+        }
+        const { owner, repo, branch } = state.config;
+        const sha = (await getExistingFileSha(fileObj.name)) || fileObj.sha;
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(fileObj.name)}`;
+        const res = await fetch(url, {
+          method: 'DELETE',
+          headers: getGithubHeaders(true),
+          body: JSON.stringify({
+            message: `Delete ${fileObj.name} via ShadiWeds Dashboard v5`,
+            sha: sha,
+            branch: branch,
+          }),
+        });
+        if (!res.ok) {
+          let msg = `Delete fail (${res.status})`;
+          try {
+            const d = await res.json();
+            if (d && d.message) msg = d.message;
+          } catch {}
+          throw new Error(msg);
+        }
+        delete state.fileTags[fileObj.name];
+        delete state.lockedFiles[fileObj.name];
+        saveJson(STORAGE_KEYS.FILE_TAGS, state.fileTags);
+        saveJson(STORAGE_KEYS.LOCKED_FILES, state.lockedFiles);
+      }
+
+      // ==================== RENDERING: STATS, STATUS & CARDS ====================
+      function updateStatusBar() {
+        const badge = document.getElementById('tokenStatusBadge');
+        document.getElementById('repoBadgeText').textContent = `${state.config.owner}/${state.config.repo}`;
+        if (state.config.token && state.config.token.trim()) {
+          badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>✓ Direct Upload &amp; Delete: Active</span>`;
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>👁 Read-Only Mode (Token Settings mein lagayein)</span>`;
+        }
+      }
+
+      function renderStats() {
+        const total = state.files.length;
+        const demos = state.files.filter((f) => f.isDemo).length;
+        const clients = total - demos;
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statClients').textContent = clients;
+        document.getElementById('statDemos').textContent = demos;
+      }
+
+      function showStateMessage(icon, title, desc, showRetry = false) {
+        const box = document.getElementById('stateMessageBox');
+        document.getElementById('stateIcon').textContent = icon;
+        document.getElementById('stateTitle').textContent = title;
+        document.getElementById('stateDesc').textContent = desc;
+        document.getElementById('stateRetryBtn').classList.toggle('hidden', !showRetry);
+        box.classList.remove('hidden');
+      }
+
+      function hideStateMessage() {
+        document.getElementById('stateMessageBox').classList.add('hidden');
+      }
+
+      function populateThemeFilterDropdown() {
+        const select = document.getElementById('themeFilterSelect');
+        const current = state.activeThemeFilter;
+        let html = `<option value="all">All Themes</option><option value="untagged">Untagged</option>`;
+        for (let i = 1; i <= 20; i++) {
+          const id = String(i).padStart(2, '0');
+          html += `<option value="${id}">${getThemeDisplayLabel(id)}</option>`;
+        }
+        select.innerHTML = html;
+        select.value = current;
+      }
+
+      function getFilteredFiles() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.files.filter((f) => {
+          if (state.activeFilter === 'client' && f.isDemo) return false;
+          if (state.activeFilter === 'demo' && !f.isDemo) return false;
+
+          const tag = state.fileTags[f.name] || '';
+          if (state.activeThemeFilter === 'untagged' && tag) return false;
+          if (state.activeThemeFilter !== 'all' && state.activeThemeFilter !== 'untagged' && tag !== state.activeThemeFilter) {
+            return false;
+          }
+
+          if (q) {
+            const themeLabel = tag ? getThemeDisplayLabel(tag).toLowerCase() : '';
+            const hay = `${f.name.toLowerCase()} ${f.title.toLowerCase()} ${themeLabel} theme ${tag}`;
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCards() {
+        const container = document.getElementById('cardsContainer');
+        const list = getFilteredFiles();
+
+        if (!state.files.length) {
+          container.innerHTML = '';
+          showStateMessage('💌', 'Abhi Koi Card Published Nahi Hai', 'Upar "⬆ Upload New" button par click kar ke apni pehli invitation HTML file publish karein.', false);
+          return;
+        }
+
+        if (!list.length) {
+          container.innerHTML = '';
+          showStateMessage('🔍', 'Koi Matching Card Nahi Mila', 'Search text ya Theme Filter change kar ke dekhein.', false);
+          return;
+        }
+
+        hideStateMessage();
+        container.innerHTML = '';
+
+        list.forEach((file) => {
+          const card = document.createElement('article');
+          card.className = 'glass-card rounded-2xl p-4 flex flex-col justify-between gap-3.5 animate-fade-up';
+          const tag = state.fileTags[file.name] || '';
+          const isLocked = Boolean(state.lockedFiles[file.name]);
+
+          // Build theme select options
+          let themeOpts = `<option value="">🏷 Tag Theme</option>`;
+          for (let i = 1; i <= 20; i++) {
+            const id = String(i).padStart(2, '0');
+            themeOpts += `<option value="${id}" ${tag === id ? 'selected' : ''}>${getThemeDisplayLabel(id)}</option>`;
+          }
+
+          const typeBadge = file.isDemo
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 border border-amber-400/40 text-amber-300">✨ DEMO SAMPLE</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">💍 CLIENT CARD</span>`;
+
+          const lockBadge = file.isDemo && isLocked
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-900/80 border border-emerald-400/40 text-emerald-300">✓ Expiry Lock Active</span>`
+            : '';
+
+          let actionBodyHtml = '';
+
+          if (file.isDemo) {
+            const durations = [6, 12, 24, 48];
+            const durPills = durations
+              .map((h) => `<button data-dur="${h}" class="dur-btn flex-1 py-1.5 rounded-lg text-xs border border-goldBase/30 text-emerald-100/85 transition ${state.lastDuration === h ? 'dur-pill-active' : ''}">${h}h</button>`)
+              .join('');
+
+            actionBodyHtml = `
+              <div class="p-3 rounded-xl bg-emeraldDeep/70 border border-goldBase/20 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] text-emerald-200/75 font-medium">⏱ Expiry Timer:</span>
+                  <div class="flex gap-1.5 w-44">${durPills}</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="btn-copy-exp gold-gradient-btn rounded-xl py-2.5 px-3 text-xs flex items-center justify-center gap-1">
+                    <span>⏱</span><span>Copy Expiry Link</span>
+                  </button>
+                  <button class="btn-copy-wa-demo emerald-btn rounded-xl py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1">
+                    <span>💬</span><span>Copy WA Msg</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="btn-open-wa-demo emerald-btn rounded-xl py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1">
+                    <span>📲</span><span>WhatsApp</span>
+                  </button>
+                  <button class="btn-inject-lock emerald-btn rounded-xl py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1">
+                    <span>🔒</span><span>${isLocked ? 'Refresh Lock' : 'Inject Lock'}</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            actionBodyHtml = `
+              <div class="grid grid-cols-3 gap-2">
+                <button class="btn-copy-clean gold-gradient-btn rounded-xl py-2.5 px-2 text-xs flex items-center justify-center gap-1">
+                  <span>🔗</span><span>Copy Link</span>
+                </button>
+                <button class="btn-copy-wa-client emerald-btn rounded-xl py-2.5 px-2 text-xs font-semibold flex items-center justify-center gap-1">
+                  <span>💬</span><span>WA Msg</span>
+                </button>
+                <button class="btn-open-wa-client emerald-btn rounded-xl py-2.5 px-2 text-xs font-semibold flex items-center justify-center gap-1">
+                  <span>📲</span><span>WhatsApp</span>
+                </button>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${typeBadge}
+                  ${lockBadge}
+                </div>
+                <select class="card-theme-select bg-emeraldDeep/90 border border-goldBase/30 rounded-lg px-2 py-1 text-[11px] text-goldBright focus:outline-none focus:border-goldBright max-w-[165px]">
+                  ${themeOpts}
+                </select>
+              </div>
+              <div>
+                <h3 class="font-cinzel text-base sm:text-lg font-bold text-goldBright leading-snug break-words">${escapeHtml(file.title)}</h3>
+                <p class="text-[11px] font-mono text-emerald-200/60 break-all mt-0.5">${escapeHtml(file.name)}</p>
+              </div>
+            </div>
+
+            ${actionBodyHtml}
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-goldBase/15">
+              <button class="btn-open-preview flex-1 emerald-btn rounded-xl py-2 text-xs font-semibold">👁 Open</button>
+              <button class="btn-open-qr flex-1 emerald-btn rounded-xl py-2 text-xs font-semibold">✨ 24K QR</button>
+              <button class="btn-delete-card px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-500/35 text-rose-300 text-xs font-semibold transition">🗑 Delete</button>
+            </div>
+          `;
+
+          // Bind Theme Tag Selector
+          const tagSelect = card.querySelector('.card-theme-select');
+          tagSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val) state.fileTags[file.name] = val;
+            else delete state.fileTags[file.name];
+            saveJson(STORAGE_KEYS.FILE_TAGS, state.fileTags);
+            showToast(val ? `Tagged as ${getThemeDisplayLabel(val)}` : 'Theme tag hata diya gaya', 'info');
+          });
+
+          // Bind Demo-specific controls
+          if (file.isDemo) {
+            let selectedDur = state.lastDuration;
+            const durBtns = card.querySelectorAll('.dur-btn');
+            durBtns.forEach((b) => {
+              b.addEventListener('click', () => {
+                selectedDur = Number(b.dataset.dur);
+                state.lastDuration = selectedDur;
+                localStorage.setItem(STORAGE_KEYS.LAST_DURATION, String(selectedDur));
+                durBtns.forEach((x) => x.classList.toggle('dur-pill-active', Number(x.dataset.dur) === selectedDur));
+              });
+            });
+
+            const buildDemoWaMsg = () => {
+              const link = getSignedExpiryUrl(file.name, selectedDur);
+              return `Assalam-o-Alaikum! ✨\nYe raha aap ka ShadiWeds Digital Shadi Card Demo:\n${link}\n\n⏳ Ye demo link ${selectedDur} ghante mein expire ho jayega.\nPasand aaye to batayein, hum aap ke naamon ke saath free preview bana dete hain!`;
+            };
+
+            card.querySelector('.btn-copy-exp').addEventListener('click', () => {
+              const link = getSignedExpiryUrl(file.name, selectedDur);
+              copyText(link, `⏱ ${selectedDur}h Expiry Link copy ho gaya!`);
+            });
+
+            card.querySelector('.btn-copy-wa-demo').addEventListener('click', () => {
+              copyText(buildDemoWaMsg(), `💬 ${selectedDur}h WhatsApp message copy ho gaya!`);
+            });
+
+            card.querySelector('.btn-open-wa-demo').addEventListener('click', () => {
+              window.open(`https://wa.me/?text=${encodeURIComponent(buildDemoWaMsg())}`, '_blank', 'noopener');
+            });
+
+            const lockBtn = card.querySelector('.btn-inject-lock');
+            lockBtn.addEventListener('click', () => injectLockOnExistingDemo(file, lockBtn));
+          } else {
+            const buildClientWaMsg = () => {
+              const link = getCleanFileUrl(file.name);
+              return `Assalam-o-Alaikum! ✨\nAap ka ShadiWeds Digital Wedding Invitation tayar hai:\n${link}\n\nAap isay apni family aur guests ke saath aasani se share kar sakte hain. Shukriya! 💐`;
+            };
+
+            card.querySelector('.btn-copy-clean').addEventListener('click', () => {
+              copyText(getCleanFileUrl(file.name), '🔗 Clean Client Link copy ho gaya!');
+            });
+
+            card.querySelector('.btn-copy-wa-client').addEventListener('click', () => {
+              copyText(buildClientWaMsg(), '💬 Client WhatsApp message copy ho gaya!');
+            });
+
+            card.querySelector('.btn-open-wa-client').addEventListener('click', () => {
+              window.open(`https://wa.me/?text=${encodeURIComponent(buildClientWaMsg())}`, '_blank', 'noopener');
+            });
+          }
+
+          // Common Actions: Open, QR, Delete
+          card.querySelector('.btn-open-preview').addEventListener('click', () => {
+            const url = file.isDemo ? getSignedOwnerUrl(file.name) : getCleanFileUrl(file.name);
+            window.open(url, '_blank', 'noopener');
+          });
+
+          card.querySelector('.btn-open-qr').addEventListener('click', () => openQrModal(file));
+
+          card.querySelector('.btn-delete-card').addEventListener('click', () => {
+            if (!state.config.token) {
+              showToast('Delete karne ke liye pehle ⚙ Repo Settings mein GitHub Token lagayein.', 'error');
+              return;
+            }
+            state.pendingDeleteFile = file;
+            document.getElementById('deleteFileNameLabel').textContent = file.name;
+            openModal('deleteModal');
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ==================== BULK UPLOAD LOGIC ====================
+      function handleFilesSelected(fileList) {
+        const arr = Array.from(fileList).filter((f) => f.name.toLowerCase().endsWith('.html'));
+        if (!arr.length) {
+          showToast('Sirf .html files select karein.', 'error');
+          return;
+        }
+        const combined = [...state.uploadQueue];
+        for (const f of arr) {
+          if (combined.length >= 20) break;
+          if (!combined.some((q) => q.file.name === f.name)) {
+            combined.push({
+              file: f,
+              isDemo: isDemoFilename(f.name),
+              themeId: '',
+              status: 'pending',
+            });
+          }
+        }
+        state.uploadQueue = combined;
+        renderUploadQueue();
+      }
+
+      function renderUploadQueue() {
+        const container = document.getElementById('uploadQueueContainer');
+        const listEl = document.getElementById('uploadQueueList');
+        const countEl = document.getElementById('uploadQueueCount');
+        const btnUpload = document.getElementById('btnStartUpload');
+
+        if (!state.uploadQueue.length) {
+          container.classList.add('hidden');
+          btnUpload.disabled = true;
+          return;
+        }
+
+        container.classList.remove('hidden');
+        countEl.textContent = `${state.uploadQueue.length} File(s) Selected`;
+        btnUpload.disabled = false;
+        listEl.innerHTML = '';
+
+        state.uploadQueue.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-xl bg-emeraldDeep/80 border border-goldBase/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+
+          let themeOpts = `<option value="">No Theme</option>`;
+          for (let i = 1; i <= 20; i++) {
+            const id = String(i).padStart(2, '0');
+            themeOpts += `<option value="${id}" ${item.themeId === id ? 'selected' : ''}>${getThemeDisplayLabel(id)}</option>`;
+          }
+
+          const statusIcon =
+            item.status === 'done' ? '✅' :
+            item.status === 'error' ? '❌' :
+            item.status === 'uploading' ? '⏳' : '📄';
+
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-emerald-50 truncate">${statusIcon} ${escapeHtml(item.file.name)}</div>
+              <div class="text-[10px] text-emerald-200/60">${(item.file.size / 1024).toFixed(1)} KB</div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button class="q-type-toggle px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${item.isDemo ? 'bg-amber-500/15 border-amber-400/50 text-amber-300' : 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300'}">
+                ${item.isDemo ? '✨ Demo' : '💍 Client'}
+              </button>
+              <select class="q-theme-sel bg-emeraldCard border border-goldBase/30 rounded-lg px-2 py-1 text-[11px] text-goldBright max-w-[130px]">
+                ${themeOpts}
+              </select>
+              <button class="q-remove px-2 py-1 rounded-lg bg-rose-950/70 text-rose-300 text-xs">✕</button>
+            </div>
+          `;
+
+          row.querySelector('.q-type-toggle').addEventListener('click', () => {
+            item.isDemo = !item.isDemo;
+            renderUploadQueue();
+          });
+          row.querySelector('.q-theme-sel').addEventListener('change', (e) => {
+            item.themeId = e.target.value;
+          });
+          row.querySelector('.q-remove').addEventListener('click', () => {
+            state.uploadQueue.splice(idx, 1);
+            renderUploadQueue();
+          });
+
+          listEl.appendChild(row);
+        });
+      }
+
+      async function runBulkUpload() {
+        if (!state.config.token) {
+          showToast('Upload ke liye pehle ⚙ Repo Settings mein apna GitHub Token lagayein.', 'error');
+          return;
+        }
+        if (!state.uploadQueue.length) return;
+
+        const autoLock = document.getElementById('autoLockDemosCheckbox').checked;
+        const btnUpload = document.getElementById('btnStartUpload');
+        const progressBox = document.getElementById('uploadProgressBox');
+        const progressLabel = document.getElementById('uploadProgressLabel');
+        const progressPct = document.getElementById('uploadProgressPct');
+        const progressBar = document.getElementById('uploadProgressBar');
+
+        btnUpload.disabled = true;
+        progressBox.classList.remove('hidden');
+
+        let successCount = 0;
+        let failCount = 0;
+        const total = state.uploadQueue.length;
+
+        for (let i = 0; i < total; i++) {
+          const item = state.uploadQueue[i];
+          item.status = 'uploading';
+          renderUploadQueue();
+          progressLabel.textContent = `Uploading (${i + 1}/${total}): ${item.file.name}`;
+          const pct = Math.round((i / total) * 100);
+          progressPct.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+
+          try {
+            let content = await item.file.text();
+            const shouldLock = item.isDemo && autoLock;
+            if (shouldLock) {
+              content = injectExpiryLockIntoHtml(content);
+            }
+            await putFileToGithub(item.file.name, content, `Upload ${item.file.name} via ShadiWeds Dashboard v5`);
+            item.status = 'done';
+            successCount++;
+
+            if (item.themeId) {
+              state.fileTags[item.file.name] = item.themeId;
+            }
+            if (shouldLock) {
+              state.lockedFiles[item.file.name] = Date.now();
+            }
+          } catch (err) {
+            item.status = 'error';
+            failCount++;
+            showToast(`${item.file.name}: ${err.message}`, 'error');
+          }
+          renderUploadQueue();
+        }
+
+        saveJson(STORAGE_KEYS.FILE_TAGS, state.fileTags);
+        saveJson(STORAGE_KEYS.LOCKED_FILES, state.lockedFiles);
+
+        progressPct.textContent = '100%';
+        progressBar.style.width = '100%';
+        progressLabel.textContent = `Complete: ${successCount} uploaded, ${failCount} failed`;
+
+        if (successCount > 0) {
+          showToast(`✅ ${successCount} file(s) GitHub par publish ho gayein!`, 'success');
+          await fetchRepoFiles();
+        }
+        btnUpload.disabled = false;
+      }
+
+      // ==================== MANAGE THEMES & SYNC ====================
+      function renderThemesModal() {
+        const grid = document.getElementById('themesEditorGrid');
+        grid.innerHTML = '';
+
+        // Count cards per theme
+        const counts = {};
+        Object.values(state.fileTags).forEach((t) => {
+          if (t) counts[t] = (counts[t] || 0) + 1;
+        });
+
+        for (let i = 1; i <= 20; i++) {
+          const id = String(i).padStart(2, '0');
+          const count = counts[id] || 0;
+          const wrap = document.createElement('div');
+          wrap.className = 'flex items-center gap-2 p-2 rounded-xl bg-emeraldDeep/70 border border-goldBase/20';
+          wrap.innerHTML = `
+            <span class="px-2 py-1 rounded-lg bg-emeraldCard border border-goldBase/30 text-[11px] font-cinzel font-bold text-goldBright whitespace-nowrap">T-${id}</span>
+            <input
+              type="text"
+              data-theme-id="${id}"
+              value="${escapeHtml(state.themeNames[id] || '')}"
+              placeholder="Theme ${id} name (e.g. Royal Gold)"
+              class="theme-name-input flex-1 min-w-0 bg-transparent text-xs text-emerald-50 placeholder-emerald-200/40 focus:outline-none"
+            />
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emeraldCard text-emerald-200/70">${count}</span>
+          `;
+          grid.appendChild(wrap);
+        }
+      }
+
+      // ==================== 24K GOLD SW QR GENERATOR ====================
+      function openQrModal(file) {
+        state.qrTargetFile = file;
+        document.getElementById('qrCardSubtitle').textContent = file.title;
+        const expCtrl = document.getElementById('qrExpiryControl');
+        if (file.isDemo) {
+          expCtrl.classList.remove('hidden');
+          state.qrMode = String(state.lastDuration);
+        } else {
+          expCtrl.classList.add('hidden');
+          state.qrMode = 'clean';
+        }
+        updateQrModeButtons();
+        render24kQrCanvas();
+        openModal('qrModal');
+      }
+
+      function updateQrModeButtons() {
+        document.querySelectorAll('.qr-mode-btn').forEach((btn) => {
+          btn.classList.toggle('dur-pill-active', btn.dataset.qrmode === state.qrMode);
+        });
+      }
+
+      function render24kQrCanvas() {
+        const file = state.qrTargetFile;
+        if (!file) return;
+
+        const targetUrl =
+          file.isDemo && state.qrMode !== 'clean'
+            ? getSignedExpiryUrl(file.name, Number(state.qrMode))
+            : getCleanFileUrl(file.name);
+
+        document.getElementById('qrEncodedUrlPreview').textContent = targetUrl;
+
+        const helper = document.getElementById('qrHiddenHelper');
+        helper.innerHTML = '';
+
+        // Generate high-correction QR code via qrcode.js
+        new QRCode(helper, {
+          text: targetUrl,
+          width: 360,
+          height: 360,
+          colorDark: '#f3d778',
+          colorLight: '#051c14',
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+
+        setTimeout(() => {
+          const srcCanvas = helper.querySelector('canvas');
+          const srcImg = helper.querySelector('img');
+          const canvas = document.getElementById('qrCanvas');
+          const ctx = canvas.getContext('2d');
+          const W = 600, H = 600;
+
+          // Deep Emerald Royal Background
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, '#08291e');
+          bgGrad.addColorStop(1, '#04150f');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Double 24K Gold Border Frame
+          const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+          goldGrad.addColorStop(0, '#f3d778');
+          goldGrad.addColorStop(0.5, '#d4af37');
+          goldGrad.addColorStop(1, '#a67c1e');
+
+          ctx.strokeStyle = goldGrad;
+          ctx.lineWidth = 6;
+          ctx.strokeRect(18, 18, W - 36, H - 36);
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(30, 30, W - 60, H - 60);
+
+          // Header Brand Text
+          ctx.fillStyle = '#f3d778';
+          ctx.font = '700 18px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SHADIWEDS INVITES', W / 2, 66);
+
+          // Draw QR Matrix centered
+          const qrSize = 360;
+          const qrX = (W - qrSize) / 2;
+          const qrY = 92;
+
+          // Subtle gold frame around QR
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+
+          if (srcCanvas) {
+            ctx.drawImage(srcCanvas, qrX, qrY, qrSize, qrSize);
+          } else if (srcImg) {
+            ctx.drawImage(srcImg, qrX, qrY, qrSize, qrSize);
+          }
+
+          // Center Circular Emerald & 24K Gold "SW" Monogram Badge
+          const cx = W / 2;
+          const cy = qrY + qrSize / 2;
+          const r = 42;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#051c14';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#08291e';
+          ctx.fill();
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = goldGrad;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f3d778';
+          ctx.font = '800 28px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('SW', cx, cy + 2);
+
+          // Card Title Underneath
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#f4efe1';
+          ctx.font = '700 22px Cinzel, serif';
+          const shortTitle = file.title.length > 26 ? file.title.slice(0, 24) + '…' : file.title;
+          ctx.fillText(shortTitle, W / 2, 512);
+
+          // Subtitle / Expiry Note
+          ctx.fillStyle = 'rgba(243, 215, 120, 0.78)';
+          ctx.font = '500 13px Plus Jakarta Sans, sans-serif';
+          const subText =
+            file.isDemo && state.qrMode !== 'clean'
+              ? `Scan for Digital Invitation Demo (${state.qrMode}h Preview)`
+              : 'Scan to Open Digital Wedding Invitation';
+          ctx.fillText(subText, W / 2, 542);
+        }, 60);
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      function initEvents() {
+        // Close buttons for all modals
+        document.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+
+        // Search
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+          renderCards();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          renderCards();
+        });
+
+        // Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.activeFilter = tab.dataset.filter;
+            document.querySelectorAll('.filter-tab').forEach((t) => t.classList.toggle('tab-active', t === tab));
+            renderCards();
+          });
+        });
+
+        // Theme Filter Dropdown
+        document.getElementById('themeFilterSelect').addEventListener('change', (e) => {
+          state.activeThemeFilter = e.target.value;
+          renderCards();
+        });
+
+        // Refresh & Retry
+        document.getElementById('btnRefresh').addEventListener('click', fetchRepoFiles);
+        document.getElementById('stateRetryBtn').addEventListener('click', fetchRepoFiles);
+
+        // Upload Modal
+        document.getElementById('btnOpenUpload').addEventListener('click', () => {
+          document.getElementById('uploadProgressBox').classList.add('hidden');
+          openModal('uploadModal');
+        });
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          handleFilesSelected(e.target.files);
+          fileInput.value = '';
+        });
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-goldBright');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-goldBright'));
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-goldBright');
+          handleFilesSelected(e.dataTransfer.files);
+        });
+        document.getElementById('clearQueueBtn').addEventListener('click', () => {
+          state.uploadQueue = [];
+          renderUploadQueue();
+        });
+        document.getElementById('btnStartUpload').addEventListener('click', runBulkUpload);
+
+        // Repo Settings Modal
+        const tokenInput = document.getElementById('cfgToken');
+        const tokenWarn = document.getElementById('tokenUrlWarning');
+
+        document.getElementById('btnOpenSettings').addEventListener('click', () => {
+          document.getElementById('cfgOwner').value = state.config.owner;
+          document.getElementById('cfgRepo').value = state.config.repo;
+          document.getElementById('cfgBranch').value = state.config.branch;
+          document.getElementById('cfgWhatsapp').value = state.config.whatsapp;
+          tokenInput.value = state.config.token;
+          document.getElementById('cfgPin').value = state.config.pin;
+          tokenWarn.classList.add('hidden');
+          openModal('settingsModal');
+        });
+
+        tokenInput.addEventListener('input', () => {
+          const v = tokenInput.value.trim().toLowerCase();
+          tokenWarn.classList.toggle('hidden', !(v.startsWith('http://') || v.startsWith('https://')));
+        });
+
+        document.getElementById('btnSaveSettings').addEventListener('click', () => {
+          const rawToken = tokenInput.value.trim();
+          if (rawToken.toLowerCase().startsWith('http://') || rawToken.toLowerCase().startsWith('https://')) {
+            tokenWarn.classList.remove('hidden');
+            showToast('Website link nahi — asli GitHub Token (github_pat_...) paste karein!', 'error');
+            return;
+          }
+          state.config = {
+            owner: document.getElementById('cfgOwner').value.trim() || DEFAULT_CONFIG.owner,
+            repo: document.getElementById('cfgRepo').value.trim() || DEFAULT_CONFIG.repo,
+            branch: document.getElementById('cfgBranch').value.trim() || DEFAULT_CONFIG.branch,
+            whatsapp: document.getElementById('cfgWhatsapp').value.replace(/\D/g, '') || DEFAULT_CONFIG.whatsapp,
+            token: rawToken,
+            pin: document.getElementById('cfgPin').value.trim() || DEFAULT_CONFIG.pin,
+          };
+          saveJson(STORAGE_KEYS.CONFIG, state.config);
+          closeModal('settingsModal');
+          showToast('⚙ Settings save ho gayein!', 'success');
+          fetchRepoFiles();
+        });
+
+        // Manage Themes Modal
+        document.getElementById('btnOpenThemes').addEventListener('click', () => {
+          renderThemesModal();
+          document.getElementById('importSyncBox').classList.add('hidden');
+          openModal('themesModal');
+        });
+
+        document.getElementById('btnSaveThemes').addEventListener('click', () => {
+          document.querySelectorAll('.theme-name-input').forEach((inp) => {
+            state.themeNames[inp.dataset.themeId] = inp.value.trim();
+          });
+          saveJson(STORAGE_KEYS.THEMES, state.themeNames);
+          populateThemeFilterDropdown();
+          renderCards();
+          closeModal('themesModal');
+          showToast('🏷 Theme names save ho gaye!', 'success');
+        });
+
+        document.getElementById('btnCopySyncCode').addEventListener('click', () => {
+          // Capture any unsaved edits in inputs first
+          document.querySelectorAll('.theme-name-input').forEach((inp) => {
+            state.themeNames[inp.dataset.themeId] = inp.value.trim();
+          });
+          saveJson(STORAGE_KEYS.THEMES, state.themeNames);
+          const payload = { t: state.themeNames, m: state.fileTags };
+          const code = utf8ToBase64(JSON.stringify(payload));
+          copyText(code, '📋 Sync Code copy ho gaya! Ab dusre device par Import karein.');
+        });
+
+        document.getElementById('btnToggleImportSync').addEventListener('click', () => {
+          document.getElementById('importSyncBox').classList.toggle('hidden');
+        });
+
+        document.getElementById('btnApplySyncCode').addEventListener('click', () => {
+          const code = document.getElementById('importSyncInput').value.trim();
+          if (!code) {
+            showToast('Pehle Sync Code paste karein.', 'error');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(base64ToUtf8(code));
+            if (parsed.t && typeof parsed.t === 'object') {
+              state.themeNames = { ...loadThemeNames(), ...parsed.t };
+              saveJson(STORAGE_KEYS.THEMES, state.themeNames);
+            }
+            if (parsed.m && typeof parsed.m === 'object') {
+              state.fileTags = { ...state.fileTags, ...parsed.m };
+              saveJson(STORAGE_KEYS.FILE_TAGS, state.fileTags);
+            }
+            document.getElementById('importSyncInput').value = '';
+            document.getElementById('importSyncBox').classList.add('hidden');
+            renderThemesModal();
+            populateThemeFilterDropdown();
+            renderCards();
+            showToast('✅ Themes aur Card Tags sync ho gaye!', 'success');
+          } catch {
+            showToast('Invalid Sync Code! Dobara poora code copy kar ke paste karein.', 'error');
+          }
+        });
+
+        // QR Modal Controls
+        document.querySelectorAll('.qr-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.qrMode = btn.dataset.qrmode;
+            updateQrModeButtons();
+            render24kQrCanvas();
+          });
+        });
+
+        document.getElementById('btnDownloadQr').addEventListener('click', () => {
+          const canvas = document.getElementById('qrCanvas');
+          const link = document.createElement('a');
+          const baseName = state.qrTargetFile ? state.qrTargetFile.name.replace(/\.html$/i, '') : 'shadiweds';
+          link.download = `${baseName}-24k-qr.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('⬇ 24K Gold QR PNG download ho gaya!', 'success');
+        });
+
+        // Delete Confirm
+        document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+          const file = state.pendingDeleteFile;
+          if (!file) return;
+          const btn = document.getElementById('btnConfirmDelete');
+          btn.disabled = true;
+          btn.textContent = 'Deleting...';
+          try {
+            await deleteFileFromGithub(file);
+            closeModal('deleteModal');
+            showToast(`🗑 ${file.name} permanently delete ho gaya!`, 'success');
+            await fetchRepoFiles();
+          } catch (err) {
+            showToast(`Delete fail: ${err.message}`, 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Haan, Delete Karein';
+            state.pendingDeleteFile = null;
+          }
+        });
+
+        // PIN Lock
+        const pinOverlay = document.getElementById('pinOverlay');
+        const pinInput = document.getElementById('pinInput');
+        const pinError = document.getElementById('pinError');
+
+        document.getElementById('btnLock').addEventListener('click', () => {
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          pinOverlay.classList.remove('hidden');
+          setTimeout(() => pinInput.focus(), 100);
+        });
+
+        const tryUnlock = () => {
+          if (pinInput.value.trim() === String(state.config.pin)) {
+            pinOverlay.classList.add('hidden');
+            pinError.classList.add('hidden');
+          } else {
+            pinError.classList.remove('hidden');
+            pinInput.value = '';
+          }
+        };
+
+        document.getElementById('pinUnlockBtn').addEventListener('click', tryUnlock);
+        pinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') tryUnlock();
+        });
+      }
+
+      // ==================== BOOTSTRAP ====================
+      document.addEventListener('DOMContentLoaded', () => {
+        initEvents();
+        populateThemeFilterDropdown();
+        updateStatusBar();
+        fetchRepoFiles();
+      });
+    })();
+  </script>
+</body>
+</html>
