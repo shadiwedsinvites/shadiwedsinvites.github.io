@@ -1134,7 +1134,7 @@
       <button id="audioToggleBtn" type="button" class="audio-fab" aria-label="Mute / Unmute" title="Mute / Unmute">🔊</button>
     </div>
   </div>
-  <audio id="bgMusicEl" loop preload="auto"></audio>
+  <audio id="bgMusicEl"   loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
 
   <!-- PIN-Protected Customer Song Modal -->
   
@@ -3482,5 +3482,32 @@
       
     })();
   </script>
+<!-- SW_V64_AUDIO_START -->
+<script>
+(function(){
+  var bg = document.getElementById('bgMusicEl');
+  var hasMp3 = true;
+  function enforceAudio(){
+    var on = !!(bg && bg.getAttribute('src') && bg.getAttribute('src').trim());
+    ['vidP','vidL'].forEach(function(id){
+      var v = document.getElementById(id);
+      if (v) { v.muted = on; v.volume = on ? 0 : 1; }
+    });
+  }
+  enforceAudio();
+  if (bg) {
+    bg.loop = true;
+    bg.addEventListener('play', enforceAudio);
+    bg.addEventListener('ended', function(){
+      if (bg.getAttribute('src') && !bg.muted) { bg.currentTime = 0; bg.play().catch(function(){}); }
+    });
+  }
+  if (!hasMp3 && bg) {
+    try { bg.pause(); bg.removeAttribute('src'); bg.load(); } catch(e) {}
+    enforceAudio();
+  }
+})();
+</script>
+<!-- SW_V64_AUDIO_END -->
 </body>
 </html>
