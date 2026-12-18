@@ -1077,7 +1077,7 @@
       <button id="audioToggleBtn" type="button" class="audio-fab" aria-label="Mute / Unmute" title="Mute / Unmute">🔊</button>
     </div>
   </div>
-  <audio id="bgMusicEl"             loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
+  <audio id="bgMusicEl"               loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
 
   <!-- PIN-Protected Customer Song Modal -->
   
@@ -3529,6 +3529,7 @@
 
 
 
+
 <!-- SW_V64_AUDIO_START -->
 <script>
 (function(){
@@ -3556,7 +3557,7 @@
 })();
 </script>
 <!-- SW_V64_AUDIO_END -->
-<script id="sw-expiry-lock-v82">
+<script id="sw-expiry-lock-v8">
 (function(){
   var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
   var WA = "923076649600";
@@ -3625,7 +3626,7 @@
       st.id = 'sw-antishot-style';
       st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
         + 'body.capture-blur #inviteShell{filter:none !important;}'
-        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(32px) brightness(0.65) !important;transition:none !important;}'
+        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(28px) brightness(0.7) !important;transition:filter 0.04s ease !important;}'
         + '#captureShieldBanner{display:none !important;}'
         + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.85);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
         + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
@@ -3724,31 +3725,16 @@
       }
     });
 
-    // Strict instant-snap lock on tab switch, Android screenshot flash/popup, notification shade, or app switcher
-    function checkFocusLoss(){
+    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or mobile app switcher
+    window.addEventListener('blur', function(){
       var ae = document.activeElement;
       if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
       triggerBlur(false);
-    }
-    window.addEventListener('blur', checkFocusLoss);
+    });
     window.addEventListener('pagehide', function(){ triggerBlur(false); });
-    document.addEventListener('freeze', function(){ triggerBlur(false); });
     document.addEventListener('visibilitychange', function(){
       if(document.hidden) triggerBlur(false);
     });
-    // Fast focus-loss watcher: catches Android system overlays / screenshot popups even if window.blur is delayed
-    var focusLostCount = 0;
-    setInterval(function(){
-      if(document.body.classList.contains('sw-capture-blur')) return;
-      if(typeof document.hasFocus === 'function' && !document.hasFocus()){
-        focusLostCount++;
-        if(focusLostCount >= 1){
-          checkFocusLoss();
-        }
-      } else {
-        focusLostCount = 0;
-      }
-    }, 250);
   }
   function showExpired(){
     silenceMedia(true);
