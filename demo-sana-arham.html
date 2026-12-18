@@ -8,10 +8,6 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sana &amp; Arham — Wedding Invitation" />
   <meta property="og:description" content="You are warmly invited to celebrate the wedding of Sana &amp; Arham." />
-  <meta property="og:image" content="https://shadiwedsinvites.github.io/shadiweds-og-logo-v2.jpg" />
-  <meta name="twitter:image" content="https://shadiwedsinvites.github.io/shadiweds-og-logo-v2.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1039,10 +1035,15 @@
       }
     
   </style>
-<script id="sw-expiry-lock-v5">
+<meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
+<script id="sw-expiry-lock-v8">
 (function(){
   var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
   var WA = "923076649600";
+  var WM_MODE = "medium";
   function normName(p){
     var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
     try{ n = decodeURIComponent(n); }catch(e){}
@@ -1060,31 +1061,67 @@
     var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
     return (p1+p2).slice(0,12);
   }
-  function silenceMedia(){
+  function silenceMedia(resetTime){
     try{
       var els = document.querySelectorAll('audio,video');
-      for(var i=0;i<els.length;i++){ els[i].pause(); els[i].muted=true; els[i].currentTime=0; }
+      for(var i=0;i<els.length;i++){
+        els[i].pause();
+        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
+      }
     }catch(e){}
   }
-  function enableAntiScreenshot(){
-    if(document.getElementById('captureShieldBanner') || document.getElementById('sw-capture-shield')) return;
+  function applyWatermarkBoost(){
+    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
+    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
+    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
+    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
+    var oldSt = document.getElementById('sw-wm-boost-style');
+    if(oldSt) oldSt.remove();
+    var st = document.createElement('style');
+    st.id = 'sw-wm-boost-style';
+    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
+      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
+    (document.head || document.documentElement).appendChild(st);
+    var existing = document.querySelector('.demo-wm');
+    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
+    if(!existing){
+      existing = document.createElement('div');
+      existing.id = 'sw-demo-wm';
+      existing.className = 'demo-wm';
+      (document.body || document.documentElement).appendChild(existing);
+    }
+    var html = '';
+    for(var i=0;i<positions.length;i++){
+      html += '<span style="'+positions[i]+'">'+label+'</span>';
+    }
+    existing.innerHTML = html;
+  }
+  function enableUnifiedAntiScreenshot(){
+    if(document.getElementById('sw-capture-shield')) return;
+    // Remove any legacy Studio banner to guarantee zero conflict
+    var oldStudioBanner = document.getElementById('captureShieldBanner');
+    if(oldStudioBanner && oldStudioBanner.parentNode){ oldStudioBanner.parentNode.removeChild(oldStudioBanner); }
+    document.body.classList.remove('capture-blur');
+
     if(!document.getElementById('sw-antishot-style')){
       var st = document.createElement('style');
       st.id = 'sw-antishot-style';
       st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
-        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(22px) brightness(0.85) !important;transition:filter 0.08s ease;}'
-        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,10,6,0.75);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
+        + 'body.capture-blur #inviteShell{filter:none !important;}'
+        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(28px) brightness(0.7) !important;transition:filter 0.04s ease !important;}'
+        + '#captureShieldBanner{display:none !important;}'
+        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.85);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
         + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
         + '@media print{body *{display:none !important;}}';
       (document.head || document.documentElement).appendChild(st);
     }
     var shield = document.createElement('div');
     shield.id = 'sw-capture-shield';
-    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.65);">'
-      + '<div style="font-size:26px;margin-bottom:6px;">🔒</div>'
+    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
+      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
       + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
-      + '<p style="font-size:12px;opacity:0.9;margin:0 0 14px;line-height:1.5;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap anywhere to resume viewing.</p>'
-      + '<button type="button" id="sw-resume-btn" style="padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
+      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
+      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
       + '</div>';
     (document.body || document.documentElement).appendChild(shield);
 
@@ -1092,19 +1129,55 @@
     document.addEventListener('pointerdown', function(e){
       if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
     }, { passive: true });
-    function triggerBlur(){
-      if(Date.now() < allowExtUntil) return;
+    function triggerBlur(force){
+      if(!force && Date.now() < allowExtUntil) return;
       document.body.classList.add('sw-capture-blur');
+      silenceMedia(false);
     }
-    function clearBlur(){
+    function clearBlur(e){
+      if(e && e.stopPropagation) e.stopPropagation();
       document.body.classList.remove('sw-capture-blur');
+      document.body.classList.remove('capture-blur');
     }
     shield.addEventListener('click', clearBlur);
+    var resBtn = shield.querySelector('#sw-resume-btn');
+    if(resBtn) resBtn.addEventListener('click', clearBlur);
+
+    // Block right-click & long-press copy
     document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    // Mobile Android/iOS multi-finger & OS gesture intercept triggers (3-finger swipe, touchcancel, pointercancel)
+    var multiTouchActive = false;
+    document.addEventListener('touchstart', function(e){
+      if(e.touches && e.touches.length >= 3){
+        multiTouchActive = true;
+        allowExtUntil = 0;
+        triggerBlur(true);
+      } else if(e.touches && e.touches.length >= 2){
+        multiTouchActive = true;
+      }
+    }, { passive: true });
+    document.addEventListener('touchcancel', function(){
+      allowExtUntil = 0;
+      triggerBlur(true);
+    }, { passive: true });
+    document.addEventListener('pointercancel', function(){
+      if(multiTouchActive){
+        multiTouchActive = false;
+        allowExtUntil = 0;
+        triggerBlur(true);
+      }
+    }, { passive: true });
+    document.addEventListener('touchend', function(e){
+      if(!e.touches || e.touches.length === 0){ multiTouchActive = false; }
+    }, { passive: true });
+
+    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
     document.addEventListener('keyup', function(e){
       if(e.key === 'PrintScreen' || e.keyCode === 44){
         allowExtUntil = 0;
-        triggerBlur();
+        triggerBlur(true);
         try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
       }
     });
@@ -1113,24 +1186,32 @@
       if(
         k === 'PrintScreen' || e.keyCode === 44 ||
         (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
-        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j'].indexOf(k) !== -1)
+        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
       ){
         allowExtUntil = 0;
-        triggerBlur();
+        triggerBlur(true);
         e.preventDefault();
       }
       if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
+        allowExtUntil = 0;
+        if(k === 'p' || k === 'P') triggerBlur(true);
         e.preventDefault();
       }
     });
-    window.addEventListener('blur', triggerBlur);
-    window.addEventListener('focus', function(){ setTimeout(clearBlur, 350); });
+
+    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or mobile app switcher
+    window.addEventListener('blur', function(){
+      var ae = document.activeElement;
+      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
+      triggerBlur(false);
+    });
+    window.addEventListener('pagehide', function(){ triggerBlur(false); });
     document.addEventListener('visibilitychange', function(){
-      if(document.hidden) triggerBlur();
+      if(document.hidden) triggerBlur(false);
     });
   }
   function showExpired(){
-    silenceMedia();
+    silenceMedia(true);
     if(document.getElementById('sw-exp-overlay')) return;
     var strip = document.getElementById('sw-exp-strip');
     if(strip) strip.remove();
@@ -1146,14 +1227,7 @@
       + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
       + '</div>';
     (document.body || document.documentElement).appendChild(ov);
-    setInterval(silenceMedia, 1000);
-  }
-  function showOwnerPill(){
-    var p = document.createElement('div');
-    p.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483646;background:rgba(5,28,20,0.92);border:1px solid #d4af37;color:#f3d778;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.4);';
-    p.innerHTML = '<span>👑 Owner Preview (Shield Off)</span><button style="background:none;border:none;color:#f3d778;cursor:pointer;font-weight:700;font-size:12px;padding:0 2px;">✕</button>';
-    p.querySelector('button').onclick = function(){ p.remove(); };
-    document.body.appendChild(p);
+    setInterval(function(){ silenceMedia(true); }, 1000);
   }
   function showCountdown(expiryMs){
     var strip = document.createElement('div');
@@ -1184,10 +1258,10 @@
     var payload = parts[0], sig = parts[1];
     var expected = sign(window.location.pathname, payload);
     if(sig !== expected){ showExpired(); return; }
-    if(payload === 'owner'){ showOwnerPill(); return; }
     var expiryMs = parseInt(payload, 36);
     if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
-    enableAntiScreenshot();
+    applyWatermarkBoost();
+    enableUnifiedAntiScreenshot();
     showCountdown(expiryMs);
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
@@ -1229,7 +1303,7 @@
       <button id="audioToggleBtn" type="button" class="audio-fab" aria-label="Mute / Unmute" title="Mute / Unmute">🔊</button>
     </div>
   </div>
-  <audio id="bgMusicEl" loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490401/Aaya_Laariye_Andiyan_Naseeba_Naal.mp3"></audio>
+  <audio id="bgMusicEl"   loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
 
   <!-- PIN-Protected Customer Song Modal -->
   
@@ -1538,6 +1612,7 @@
             </div>
           
 
+          
           <!-- SW_V348_UPGRADE_START -->
 <style id="swV348UpgradeCss">
   .closing-dua-card { display: none !important; }
@@ -2233,10 +2308,7 @@
       }
 
       if (IS_DEMO) {
-        function triggerCaptureBlur() {
-          if (Date.now() < allowExternalNavUntil) return;
-          document.body.classList.add('capture-blur');
-        }
+        function triggerCaptureBlur() { /* managed by unified v8 shield */ }
         function clearCaptureBlur() { document.body.classList.remove('capture-blur'); }
         const capBanner = document.getElementById('captureShieldBanner');
         if (capBanner) capBanner.addEventListener('click', clearCaptureBlur);
@@ -2263,7 +2335,7 @@
           }
         });
         window.addEventListener('blur', triggerCaptureBlur);
-        window.addEventListener('focus', () => setTimeout(clearCaptureBlur, 350));
+        /* manual resume enforced by Dashboard v8 */
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) triggerCaptureBlur();
         });
@@ -3864,5 +3936,32 @@
       
     })();
   </script>
+<!-- SW_V64_AUDIO_START -->
+<script>
+(function(){
+  var bg = document.getElementById('bgMusicEl');
+  var hasMp3 = true;
+  function enforceAudio(){
+    var on = !!(bg && bg.getAttribute('src') && bg.getAttribute('src').trim());
+    ['vidP','vidL'].forEach(function(id){
+      var v = document.getElementById(id);
+      if (v) { v.muted = on; v.volume = on ? 0 : 1; }
+    });
+  }
+  enforceAudio();
+  if (bg) {
+    bg.loop = true;
+    bg.addEventListener('play', enforceAudio);
+    bg.addEventListener('ended', function(){
+      if (bg.getAttribute('src') && !bg.muted) { bg.currentTime = 0; bg.play().catch(function(){}); }
+    });
+  }
+  if (!hasMp3 && bg) {
+    try { bg.pause(); bg.removeAttribute('src'); bg.load(); } catch(e) {}
+    enforceAudio();
+  }
+})();
+</script>
+<!-- SW_V64_AUDIO_END -->
 </body>
 </html>
