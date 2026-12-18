@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
@@ -439,7 +445,7 @@
     .body-section { position: relative; }
     .fn-card, .ayat-royal-banner { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease; }
     @keyframes edgeBreath { 0%,100% { transform: scale(1.01); } 50% { transform: scale(1.028); } }
-    @media (max-width: 767px) { .marble-stack { animation: none !important; } }
+    /* 3D Cinema Backdrop Motion enabled on mobile by v8.1 */
     .marble-tile { width: 100%; height: auto; flex: 0 0 auto; object-fit: contain; display: block; }
     
     .marble-tile.mirror { transform: scaleY(-1); }
@@ -1035,238 +1041,6 @@
       }
     
   </style>
-<meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797353876/Create_luxury_ShadiWeds_logo_239c9337_2K.jpg" />
-<script id="sw-expiry-lock-v8">
-(function(){
-  var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
-  var WA = "923076649600";
-  var WM_MODE = "medium";
-  function normName(p){
-    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
-    try{ n = decodeURIComponent(n); }catch(e){}
-    return n.trim().toLowerCase().replace(/\.html$/i,'');
-  }
-  function sign(fn, payload){
-    var s = SALT + '|' + normName(fn) + '|' + String(payload);
-    var h1 = 0x811c9dc5, h2 = 0x01000193;
-    for(var i=0;i<s.length;i++){
-      var c = s.charCodeAt(i);
-      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
-      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
-    }
-    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
-    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
-    return (p1+p2).slice(0,12);
-  }
-  function silenceMedia(resetTime){
-    try{
-      var els = document.querySelectorAll('audio,video');
-      for(var i=0;i<els.length;i++){
-        els[i].pause();
-        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
-      }
-    }catch(e){}
-  }
-  function applyWatermarkBoost(){
-    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
-    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
-    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
-    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
-    var oldSt = document.getElementById('sw-wm-boost-style');
-    if(oldSt) oldSt.remove();
-    var st = document.createElement('style');
-    st.id = 'sw-wm-boost-style';
-    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
-      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
-    (document.head || document.documentElement).appendChild(st);
-    var existing = document.querySelector('.demo-wm');
-    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
-    if(!existing){
-      existing = document.createElement('div');
-      existing.id = 'sw-demo-wm';
-      existing.className = 'demo-wm';
-      (document.body || document.documentElement).appendChild(existing);
-    }
-    var html = '';
-    for(var i=0;i<positions.length;i++){
-      html += '<span style="'+positions[i]+'">'+label+'</span>';
-    }
-    existing.innerHTML = html;
-  }
-  function enableUnifiedAntiScreenshot(){
-    if(document.getElementById('sw-capture-shield')) return;
-    // Remove any legacy Studio banner to guarantee zero conflict
-    var oldStudioBanner = document.getElementById('captureShieldBanner');
-    if(oldStudioBanner && oldStudioBanner.parentNode){ oldStudioBanner.parentNode.removeChild(oldStudioBanner); }
-    document.body.classList.remove('capture-blur');
-
-    if(!document.getElementById('sw-antishot-style')){
-      var st = document.createElement('style');
-      st.id = 'sw-antishot-style';
-      st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
-        + 'body.capture-blur #inviteShell{filter:none !important;}'
-        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(28px) brightness(0.7) !important;transition:filter 0.04s ease !important;}'
-        + '#captureShieldBanner{display:none !important;}'
-        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.85);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
-        + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
-        + '@media print{body *{display:none !important;}}';
-      (document.head || document.documentElement).appendChild(st);
-    }
-    var shield = document.createElement('div');
-    shield.id = 'sw-capture-shield';
-    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
-      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
-      + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
-      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
-      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
-      + '</div>';
-    (document.body || document.documentElement).appendChild(shield);
-
-    var allowExtUntil = 0;
-    document.addEventListener('pointerdown', function(e){
-      if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
-    }, { passive: true });
-    function triggerBlur(force){
-      if(!force && Date.now() < allowExtUntil) return;
-      document.body.classList.add('sw-capture-blur');
-      silenceMedia(false);
-    }
-    function clearBlur(e){
-      if(e && e.stopPropagation) e.stopPropagation();
-      document.body.classList.remove('sw-capture-blur');
-      document.body.classList.remove('capture-blur');
-    }
-    shield.addEventListener('click', clearBlur);
-    var resBtn = shield.querySelector('#sw-resume-btn');
-    if(resBtn) resBtn.addEventListener('click', clearBlur);
-
-    // Block right-click & long-press copy
-    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
-
-    // Mobile Android/iOS multi-finger & OS gesture intercept triggers (3-finger swipe, touchcancel, pointercancel)
-    var multiTouchActive = false;
-    document.addEventListener('touchstart', function(e){
-      if(e.touches && e.touches.length >= 3){
-        multiTouchActive = true;
-        allowExtUntil = 0;
-        triggerBlur(true);
-      } else if(e.touches && e.touches.length >= 2){
-        multiTouchActive = true;
-      }
-    }, { passive: true });
-    document.addEventListener('touchcancel', function(){
-      allowExtUntil = 0;
-      triggerBlur(true);
-    }, { passive: true });
-    document.addEventListener('pointercancel', function(){
-      if(multiTouchActive){
-        multiTouchActive = false;
-        allowExtUntil = 0;
-        triggerBlur(true);
-      }
-    }, { passive: true });
-    document.addEventListener('touchend', function(e){
-      if(!e.touches || e.touches.length === 0){ multiTouchActive = false; }
-    }, { passive: true });
-
-    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
-    document.addEventListener('keyup', function(e){
-      if(e.key === 'PrintScreen' || e.keyCode === 44){
-        allowExtUntil = 0;
-        triggerBlur(true);
-        try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
-      }
-    });
-    document.addEventListener('keydown', function(e){
-      var k = e.key || '';
-      if(
-        k === 'PrintScreen' || e.keyCode === 44 ||
-        (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
-        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
-      ){
-        allowExtUntil = 0;
-        triggerBlur(true);
-        e.preventDefault();
-      }
-      if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
-        allowExtUntil = 0;
-        if(k === 'p' || k === 'P') triggerBlur(true);
-        e.preventDefault();
-      }
-    });
-
-    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or mobile app switcher
-    window.addEventListener('blur', function(){
-      var ae = document.activeElement;
-      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
-      triggerBlur(false);
-    });
-    window.addEventListener('pagehide', function(){ triggerBlur(false); });
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden) triggerBlur(false);
-    });
-  }
-  function showExpired(){
-    silenceMedia(true);
-    if(document.getElementById('sw-exp-overlay')) return;
-    var strip = document.getElementById('sw-exp-strip');
-    if(strip) strip.remove();
-    var ov = document.createElement('div');
-    ov.id = 'sw-exp-overlay';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
-    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
-    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
-      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
-      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
-      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
-      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
-      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
-      + '</div>';
-    (document.body || document.documentElement).appendChild(ov);
-    setInterval(function(){ silenceMedia(true); }, 1000);
-  }
-  function showCountdown(expiryMs){
-    var strip = document.createElement('div');
-    strip.id = 'sw-exp-strip';
-    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.96);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;';
-    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
-    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
-      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
-    document.body.appendChild(strip);
-    var timerEl = document.getElementById('sw-cd-timer');
-    function tick(){
-      var diff = expiryMs - Date.now();
-      if(diff <= 0){ showExpired(); return; }
-      var hrs = Math.floor(diff / 3600000);
-      var mins = Math.floor((diff % 3600000) / 60000);
-      var secs = Math.floor((diff % 60000) / 1000);
-      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
-      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
-      setTimeout(tick, 1000);
-    }
-    tick();
-  }
-  function run(){
-    var params = new URLSearchParams(window.location.search);
-    var raw = params.get('e');
-    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
-    var parts = raw.split('.');
-    var payload = parts[0], sig = parts[1];
-    var expected = sign(window.location.pathname, payload);
-    if(sig !== expected){ showExpired(); return; }
-    var expiryMs = parseInt(payload, 36);
-    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
-    applyWatermarkBoost();
-    enableUnifiedAntiScreenshot();
-    showCountdown(expiryMs);
-  }
-  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
-})();
-</script>
 </head>
 <body class="">
   
@@ -1303,7 +1077,7 @@
       <button id="audioToggleBtn" type="button" class="audio-fab" aria-label="Mute / Unmute" title="Mute / Unmute">🔊</button>
     </div>
   </div>
-  <audio id="bgMusicEl"     loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
+  <audio id="bgMusicEl"       loop preload="auto" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
 
   <!-- PIN-Protected Customer Song Modal -->
   
@@ -1581,201 +1355,6 @@
 
           
           
-          <!-- SW_V348_UPGRADE_START -->
-<style id="swV348UpgradeCss">
-  .closing-dua-card { display: none !important; }
-  .sw-v348-dua-card {
-    display: block !important;
-    margin: 22px auto 0; width: 84%; max-width: 288px; padding: 18px 14px 16px;
-    border-radius: 20px;
-    background: radial-gradient(circle at 50% 0%, rgba(255, 232, 165, 0.22), transparent 68%), linear-gradient(160deg, rgba(255, 253, 249, 0.96), rgba(247, 239, 222, 0.94));
-    border: 1.4px solid var(--accent, #d4af37);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-    text-align: center; position: relative; z-index: 12;
-  }
-  .sw-v348-dua-ar { font-family: 'Amiri', serif; font-size: 19px; font-weight: 700; line-height: 1.85; color: var(--primary, #5e182d); margin: 0 0 6px; }
-  .sw-v348-dua-tr { font-size: 11px; font-style: italic; line-height: 1.55; color: var(--muted, #6e4a4f); margin: 0 auto 10px; max-width: 250px; }
-  body.lang-ur .sw-v348-dua-tr { font-style: normal; font-size: 12px; }
-  .sw-v348-fam { font-family: 'Cormorant Garamond', serif; font-size: 13.5px; font-weight: 600; color: var(--ink, #2b1418); margin: 0 0 13px; }
-  .sw-v348-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
-  .sw-v348-rel-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 8px 15px; min-height: 36px; border-radius: 999px;
-    background: linear-gradient(135deg, var(--primary, #5e182d) 0%, var(--secondary, #3d0f1d) 100%);
-    color: #fff8e2; border: 1.4px solid var(--accent, #d4af37);
-    font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
-    cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); touch-action: manipulation;
-  }
-  .sw-v348-out-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 7px 13px; min-height: 34px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.95); color: var(--primary, #5e182d);
-    border: 1.2px solid var(--accent, #d4af37);
-    font-family: 'Cinzel', serif; font-size: 9px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
-    cursor: pointer; touch-action: manipulation;
-  }
-  .sw-v348-out-btn.said { background: linear-gradient(135deg, #f3d778, #d4af37); color: #1b1208; border-color: #b88928; }
-  .sw-v348-tray { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(184, 137, 40, 0.35); display: none; flex-direction: column; gap: 7px; text-align: left; }
-  .sw-v348-tray.open { display: flex; }
-  .sw-v348-chip {
-    width: 100%; text-align: left; padding: 8px 11px; border-radius: 12px;
-    background: #fff; border: 1px solid rgba(184, 137, 40, 0.42); color: var(--ink, #2b1418);
-    font-size: 11px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .sw-v348-sky {
-    position: fixed; bottom: -80px; z-index: 99994; pointer-events: none; will-change: transform, opacity;
-    animation: swV348Float var(--lt-dur, 7.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  }
-  @keyframes swV348Float {
-    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(var(--lt-sc, 0.85)) rotate(var(--lt-r0, -3deg)); }
-    10% { opacity: 0.96; }
-    50% { opacity: 1; transform: translate3d(var(--lt-dx1, 18px), -55vh, 0) scale(var(--lt-sc, 1)) rotate(var(--lt-r1, 4deg)); }
-    85% { opacity: 0.9; }
-    100% { opacity: 0; transform: translate3d(var(--lt-dx2, -14px), -118vh, 0) scale(calc(var(--lt-sc, 1) * 0.72)) rotate(var(--lt-r0, -2deg)); }
-  }
-  .sw-v348-ameen {
-    position: fixed; bottom: -56px; z-index: 99995; pointer-events: none; white-space: nowrap; will-change: transform, opacity;
-    font-family: 'Great Vibes', cursive; font-size: 38px; font-weight: 400; letter-spacing: 0.03em;
-    background: linear-gradient(180deg, #fffef6 0%, #fce395 48%, #c99022 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 4px rgba(32, 14, 4, 0.85)) drop-shadow(0 0 12px rgba(255, 214, 102, 0.72));
-    animation: swV348Ameen var(--am-dur, 5.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  }
-  body.lang-ur .sw-v348-ameen { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 30px; line-height: 2.05; }
-  @keyframes swV348Ameen {
-    0% { opacity: 0; transform: translate3d(-50%, 0, 0) scale(calc(var(--am-sc, 1) * 0.86)) rotate(var(--am-r0, -2deg)); }
-    12% { opacity: 1; }
-    55% { opacity: 1; transform: translate3d(calc(-50% + var(--am-dx1, 12px)), -58vh, 0) scale(var(--am-sc, 1)) rotate(var(--am-r1, 2deg)); }
-    88% { opacity: 0.9; }
-    100% { opacity: 0; transform: translate3d(calc(-50% + var(--am-dx2, -12px)), -118vh, 0) scale(calc(var(--am-sc, 1) * 0.9)) rotate(var(--am-r0, -2deg)); }
-  }
-</style>
-<div id="swV348DuaCard" class="sw-v348-dua-card">
-  <p class="sw-v348-dua-ar" dir="rtl" lang="ar">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-  <p class="sw-v348-dua-tr">May Allah bless you, shower His blessings upon you, and unite you both in goodness.</p>
-  <p class="sw-v348-fam">With love and duas, the Rania &amp;amp; Eesa families</p>
-  <div class="sw-v348-row">
-    <button id="swV348RelBtn" type="button" class="sw-v348-rel-btn">🏮 <span>Release a Lantern</span></button>
-    <button id="swV348AmeenBtn" type="button" class="sw-v348-out-btn">🤲 <span>Say Ameen</span></button>
-    <button id="swV348WaBtn" type="button" class="sw-v348-out-btn">💌 <span>Send Dua</span></button>
-  </div>
-  
-  <div id="swV348Tray" class="sw-v348-tray">
-    <p style="font-size:10px;color:var(--muted,#6e4a4f);margin:0 0 2px;text-align:center;">Tap any dua to send directly on WhatsApp:</p>
-    <button type="button" class="sw-v348-chip" data-dua="MashaAllah! Allah jodi salamat rakhe — Ameen"><span>✨ MashaAllah! Allah jodi salamat rakhe — Ameen</span><span style="color:#25D366;font-weight:700;">↗</span></button>
-    <button type="button" class="sw-v348-chip" data-dua="BarakAllah! Boht boht mubarak ho"><span>🌹 BarakAllah! Boht boht mubarak ho</span><span style="color:#25D366;font-weight:700;">↗</span></button>
-    <button type="button" class="sw-v348-chip" data-dua="May Allah fill your new life with barakah, love &amp; joy — Ameen"><span>🤲 May Allah fill your new life with barakah &amp; joy</span><span style="color:#25D366;font-weight:700;">↗</span></button>
-  </div>
-</div>
-<script>
-(function(){
-  var STYLE = 'lantern';
-  var IS_MOB = window.innerWidth < 768;
-  function buildSvg(st, gId, i) {
-    if (st === 'hearts') {
-      var g = i % 3 === 0;
-      return '<svg viewBox="0 0 48 48" width="38" height="38" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+gId+'" cx="35%" cy="30%" r="65%">'+(g?'<stop offset="0%" stop-color="#fff8d6"/><stop offset="55%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>':'<stop offset="0%" stop-color="#fecdd3"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>')+'</radialGradient></defs><path d="M24 42 C24 42 5 29 5 16 C5 9.5 10 5 15.8 5 C19.4 5 22.5 7 24 10 C25.5 7 28.6 5 32.2 5 C38 5 43 9.5 43 16 C43 29 24 42 24 42 Z" fill="url(#'+gId+')" stroke="#fde68a" stroke-width="1"/></svg>';
-    }
-    if (st === 'butterflies') {
-      var b = i % 2 === 1;
-      return '<svg viewBox="0 0 56 48" width="44" height="38" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="1" y2="1">'+(b?'<stop offset="0%" stop-color="#fff1f2"/><stop offset="55%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#d4af37"/>':'<stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/>')+'</linearGradient></defs><path d="M28 24 C20 8 4 6 6 20 C7 27 16 29 24 27 C14 31 12 42 21 42 C25 42 27 35 28 28 C29 35 31 42 35 42 C44 42 42 31 32 27 C40 29 49 27 50 20 C52 6 36 8 28 24 Z" fill="url(#'+gId+')" stroke="#fff8dc" stroke-width="1"/><ellipse cx="28" cy="25" rx="1.6" ry="9" fill="#5c3a0e"/></svg>';
-    }
-    if (st === 'doves') {
-      return '<svg viewBox="0 0 56 44" width="46" height="36" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="70%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><path d="M8 28 C16 26 22 20 26 12 C28 19 34 22 44 19 C40 25 35 28 29 29 C34 32 42 33 48 31 C40 37 29 38 22 33 C17 35 12 34 8 28 Z" fill="url(#'+gId+')" stroke="#e5c158" stroke-width="1"/><circle cx="40" cy="21" r="1.2" fill="#78350f"/></svg>';
-    }
-    if (st === 'stars') {
-      var m = i % 2 === 0;
-      return '<svg viewBox="0 0 48 48" width="38" height="38" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+gId+'" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fffef0"/><stop offset="55%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>'+(m?'<path d="M32 34 A14 14 0 1 1 22 10 A11 11 0 1 0 32 34 Z" fill="url(#'+gId+')" stroke="#fff8d6" stroke-width="1"/>':'<path d="M24 4 L28.5 18 L43 18 L31.2 26.5 L35.8 41 L24 32 L12.2 41 L16.8 26.5 L5 18 L19.5 18 Z" fill="url(#'+gId+')" stroke="#fff8d6" stroke-width="1"/>')+'</svg>';
-    }
-    if (st === 'petals') {
-      var gl = i % 3 === 0;
-      return '<svg viewBox="0 0 40 48" width="32" height="38" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+gId+'" cx="35%" cy="30%" r="70%">'+(gl?'<stop offset="0%" stop-color="#fffbe6"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#a16207"/>':'<stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7f1d1d"/>')+'</radialGradient></defs><path d="M20 4 C31 10 36 24 28 38 C24 44 16 44 12 38 C4 24 9 10 20 4 Z" fill="url(#'+gId+')" stroke="#fde68a" stroke-width="0.9"/></svg>';
-    }
-    return '<svg viewBox="0 0 48 64" width="42" height="56" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+gId+'" cx="50%" cy="62%" r="55%"><stop offset="0%" stop-color="#fffbe6"/><stop offset="48%" stop-color="#ffd166"/><stop offset="100%" stop-color="#c97a16"/></radialGradient></defs><path d="M12 10 Q24 2 36 10 L42 36 Q40 48 31 50 L17 50 Q8 48 6 36 Z" fill="url(#'+gId+')" stroke="#f6d880" stroke-width="1.3"/><ellipse cx="24" cy="50" rx="8" ry="2.4" fill="#7c4709" opacity="0.85"/><circle cx="24" cy="43" r="4.5" fill="#fffdf2" opacity="0.95"/></svg>';
-  }
-  var rBtn = document.getElementById('swV348RelBtn');
-  if (rBtn) rBtn.addEventListener('click', function(){
-    var cnt = IS_MOB ? 9 : 13, bid = Date.now().toString(36);
-    for (var i = 0; i < cnt; i++) {
-      (function(idx){
-        setTimeout(function(){
-          var n = document.createElement('div');
-          n.className = 'sw-v348-sky';
-          n.style.left = (8 + Math.random()*84).toFixed(1) + '%';
-          n.style.setProperty('--lt-dur', (5.4 + Math.random()*3.2).toFixed(2) + 's');
-          n.style.setProperty('--lt-sc', (0.68 + Math.random()*0.56).toFixed(2));
-          n.style.setProperty('--lt-dx1', Math.round((Math.random()-0.5)*52)+'px');
-          n.style.setProperty('--lt-dx2', Math.round((Math.random()-0.5)*66)+'px');
-          n.style.setProperty('--lt-r0', Math.round((Math.random()-0.5)*14)+'deg');
-          n.style.setProperty('--lt-r1', Math.round((Math.random()-0.5)*16)+'deg');
-          n.style.filter = 'drop-shadow(0 0 11px rgba(255,206,92,0.68))';
-          n.innerHTML = buildSvg(STYLE, 'swRel_'+bid+'_'+idx, idx);
-          document.body.appendChild(n);
-          setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 9500);
-        }, idx * 150);
-      })(i);
-    }
-  });
-  var aBtn = document.getElementById('swV348AmeenBtn');
-  if (aBtn) aBtn.addEventListener('click', function(){
-    var isUr = document.body.classList.contains('lang-ur') || document.documentElement.lang === 'ur';
-    var lanes = [50, 28, 72, 46];
-    var pool = isUr ? ['آمین', '✦ آمین ✦', 'آمین یا رب', 'آمین'] : ['Ameen', '✦ Ameen ✦', 'Ameen Ya Rabb', 'Ameen'];
-    var scales = ['1.12', '0.94', '0.96', '1.02'];
-    for (var i = 0; i < lanes.length; i++) {
-      (function(idx){
-        setTimeout(function(){
-          var n = document.createElement('div');
-          n.className = 'sw-v348-ameen';
-          n.textContent = pool[idx];
-          n.style.left = lanes[idx] + '%';
-          n.style.setProperty('--am-dur', (5.4 + idx*0.35).toFixed(2) + 's');
-          n.style.setProperty('--am-sc', scales[idx]);
-          n.style.setProperty('--am-dx1', (idx%2===0?14:-14)+'px');
-          n.style.setProperty('--am-dx2', (idx%2===0?-12:12)+'px');
-          n.style.setProperty('--am-r0', idx%2===0?'-2deg':'2deg');
-          n.style.setProperty('--am-r1', idx%2===0?'2deg':'-2deg');
-          document.body.appendChild(n);
-          setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 7200);
-        }, idx * 850);
-      })(i);
-    }
-    aBtn.classList.add('said');
-    aBtn.innerHTML = isUr ? '✓ آمین — جزاک اللہ خیر ✨' : '✓ Ameen — JazakAllah Khair ✨';
-  });
-  var duaCard = document.getElementById('swV348DuaCard');
-  if (duaCard && typeof IntersectionObserver !== 'undefined') {
-    var autoDone = false;
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting && !autoDone) {
-          autoDone = true; obs.disconnect();
-          if (rBtn) rBtn.click();
-          setTimeout(function(){ if (aBtn) aBtn.click(); }, 1350);
-        }
-      });
-    }, { threshold: 0.35 });
-    obs.observe(duaCard);
-  }
-  var wBtn = document.getElementById('swV348WaBtn'), tray = document.getElementById('swV348Tray');
-  if (wBtn && tray) {
-    wBtn.addEventListener('click', function(){ tray.classList.toggle('open'); });
-    tray.querySelectorAll('.sw-v348-chip').forEach(function(ch){
-      ch.addEventListener('click', function(){
-        var waLink = document.querySelector('a[href*="wa.me/"]');
-        var phone = '923076649600';
-        if (waLink) {
-          var m = waLink.getAttribute('href').match(/wa.me/(d+)/);
-          if (m && m[1]) phone = m[1];
-        }
-        var msg = 'Assalam-o-Alaikum! ' + (ch.getAttribute('data-dua') || 'MashaAllah Mubarak!');
-        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      });
-    });
-  }
-})();
-</script>
-<!-- SW_V348_UPGRADE_END -->
           <div style="margin-top:26px;text-align:center;">
             <button type="button" class="royal-btn-outline" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="padding:8px 20px;">
               ↑ <span data-i18n="backToTop">Back to Top</span>
@@ -3616,7 +3195,7 @@
           ladderRoseToken.style.transform = 'translate3d(0,' + ladderRoseY.toFixed(1) + 'px,0) rotate(' + ((ladderRoseY / span) * 220).toFixed(1) + 'deg)';
         }
         if (MOTION_STRENGTH > 0) {
-          if (marbleStack && !IS_MOBILE_LITE) {
+          if (marbleStack) {
             const sy = Math.min(54, smoothScrollY * 0.05 * MOTION_STRENGTH);
             marbleStack.style.transform = 'translate3d(0,' + (-sy).toFixed(1) + 'px,0)';
           }
@@ -3891,7 +3470,7 @@
         });
         waDuaTray.querySelectorAll('.wa-dua-chip').forEach(chip => {
           chip.addEventListener('click', () => {
-            if (IS_DEMO) { showCardToast('Send Dua via WhatsApp unlocked in Final Version ✨'); return; }
+            /* Demo Dua enabled */
             const duaMsg = chip.getAttribute('data-dua-msg') || 'MashaAllah! BarakAllah!';
             const targetPhone = '923001234567';
             const fullTxt = encodeURIComponent('Assalam-o-Alaikum! For Rania & Eesa: ' + duaMsg);
@@ -3904,6 +3483,7 @@
       
     })();
   </script>
+
 
 <!-- SW_V64_AUDIO_START -->
 <script>
@@ -3932,5 +3512,241 @@
 })();
 </script>
 <!-- SW_V64_AUDIO_END -->
+<script id="sw-expiry-lock-v8">
+(function(){
+  var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
+  var WA = "923076649600";
+  var WM_MODE = "medium";
+  function normName(p){
+    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
+    try{ n = decodeURIComponent(n); }catch(e){}
+    return n.trim().toLowerCase().replace(/\.html$/i,'');
+  }
+  function sign(fn, payload){
+    var s = SALT + '|' + normName(fn) + '|' + String(payload);
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for(var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
+    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
+    return (p1+p2).slice(0,12);
+  }
+  function silenceMedia(resetTime){
+    try{
+      var els = document.querySelectorAll('audio,video');
+      for(var i=0;i<els.length;i++){
+        els[i].pause();
+        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
+      }
+    }catch(e){}
+  }
+  function applyWatermarkBoost(){
+    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
+    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
+    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
+    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
+    var oldSt = document.getElementById('sw-wm-boost-style');
+    if(oldSt) oldSt.remove();
+    var st = document.createElement('style');
+    st.id = 'sw-wm-boost-style';
+    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
+      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
+    (document.head || document.documentElement).appendChild(st);
+    var existing = document.querySelector('.demo-wm');
+    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
+    if(!existing){
+      existing = document.createElement('div');
+      existing.id = 'sw-demo-wm';
+      existing.className = 'demo-wm';
+      (document.body || document.documentElement).appendChild(existing);
+    }
+    var html = '';
+    for(var i=0;i<positions.length;i++){
+      html += '<span style="'+positions[i]+'">'+label+'</span>';
+    }
+    existing.innerHTML = html;
+  }
+  function enableUnifiedAntiScreenshot(){
+    if(document.getElementById('sw-capture-shield')) return;
+    // Remove any legacy Studio banner to guarantee zero conflict
+    var oldStudioBanner = document.getElementById('captureShieldBanner');
+    if(oldStudioBanner && oldStudioBanner.parentNode){ oldStudioBanner.parentNode.removeChild(oldStudioBanner); }
+    document.body.classList.remove('capture-blur');
+
+    if(!document.getElementById('sw-antishot-style')){
+      var st = document.createElement('style');
+      st.id = 'sw-antishot-style';
+      st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
+        + 'body.capture-blur #inviteShell{filter:none !important;}'
+        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(28px) brightness(0.7) !important;transition:filter 0.04s ease !important;}'
+        + '#captureShieldBanner{display:none !important;}'
+        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.85);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
+        + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
+        + '@media print{body *{display:none !important;}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var shield = document.createElement('div');
+    shield.id = 'sw-capture-shield';
+    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
+      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
+      + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
+      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
+      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(shield);
+
+    var allowExtUntil = 0;
+    document.addEventListener('pointerdown', function(e){
+      if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
+    }, { passive: true });
+    function triggerBlur(force){
+      if(!force && Date.now() < allowExtUntil) return;
+      document.body.classList.add('sw-capture-blur');
+      silenceMedia(false);
+    }
+    function clearBlur(e){
+      if(e && e.stopPropagation) e.stopPropagation();
+      document.body.classList.remove('sw-capture-blur');
+      document.body.classList.remove('capture-blur');
+    }
+    shield.addEventListener('click', clearBlur);
+    var resBtn = shield.querySelector('#sw-resume-btn');
+    if(resBtn) resBtn.addEventListener('click', clearBlur);
+
+    // Block right-click & long-press copy
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    // Mobile Android/iOS multi-finger & OS gesture intercept triggers (3-finger swipe, touchcancel, pointercancel)
+    var multiTouchActive = false;
+    document.addEventListener('touchstart', function(e){
+      if(e.touches && e.touches.length >= 3){
+        multiTouchActive = true;
+        allowExtUntil = 0;
+        triggerBlur(true);
+      } else if(e.touches && e.touches.length >= 2){
+        multiTouchActive = true;
+      }
+    }, { passive: true });
+    document.addEventListener('touchcancel', function(){
+      allowExtUntil = 0;
+      triggerBlur(true);
+    }, { passive: true });
+    document.addEventListener('pointercancel', function(){
+      if(multiTouchActive){
+        multiTouchActive = false;
+        allowExtUntil = 0;
+        triggerBlur(true);
+      }
+    }, { passive: true });
+    document.addEventListener('touchend', function(e){
+      if(!e.touches || e.touches.length === 0){ multiTouchActive = false; }
+    }, { passive: true });
+
+    // Best-effort hardware VolumeDown listener (note: Android/iOS OS intercepts Power+VolDown before browsers)
+    document.addEventListener('keydown', function(e){
+      var k = e.key || '';
+      if(k === 'VolumeDown' || k === 'AudioVolumeDown' || e.keyCode === 182){
+        allowExtUntil = 0;
+        triggerBlur(true);
+      }
+    });
+    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
+    document.addEventListener('keyup', function(e){
+      if(e.key === 'PrintScreen' || e.keyCode === 44){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      var k = e.key || '';
+      if(
+        k === 'PrintScreen' || e.keyCode === 44 ||
+        (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
+        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
+      ){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        e.preventDefault();
+      }
+      if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
+        allowExtUntil = 0;
+        if(k === 'p' || k === 'P') triggerBlur(true);
+        e.preventDefault();
+      }
+    });
+
+    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or mobile app switcher
+    window.addEventListener('blur', function(){
+      var ae = document.activeElement;
+      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
+      triggerBlur(false);
+    });
+    window.addEventListener('pagehide', function(){ triggerBlur(false); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) triggerBlur(false);
+    });
+  }
+  function showExpired(){
+    silenceMedia(true);
+    if(document.getElementById('sw-exp-overlay')) return;
+    var strip = document.getElementById('sw-exp-strip');
+    if(strip) strip.remove();
+    var ov = document.createElement('div');
+    ov.id = 'sw-exp-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
+    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
+      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
+      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
+      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
+      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(ov);
+    setInterval(function(){ silenceMedia(true); }, 1000);
+  }
+  function showCountdown(expiryMs){
+    var strip = document.createElement('div');
+    strip.id = 'sw-exp-strip';
+    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.96);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
+    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
+    document.body.appendChild(strip);
+    var timerEl = document.getElementById('sw-cd-timer');
+    function tick(){
+      var diff = expiryMs - Date.now();
+      if(diff <= 0){ showExpired(); return; }
+      var hrs = Math.floor(diff / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
+      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+  function run(){
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('e');
+    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
+    var parts = raw.split('.');
+    var payload = parts[0], sig = parts[1];
+    var expected = sign(window.location.pathname, payload);
+    if(sig !== expected){ showExpired(); return; }
+    var expiryMs = parseInt(payload, 36);
+    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
+    applyWatermarkBoost();
+    enableUnifiedAntiScreenshot();
+    showCountdown(expiryMs);
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+</script>
 </body>
 </html>
