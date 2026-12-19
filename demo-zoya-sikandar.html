@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797568255/logo-v2-whatsapp-fast.jpg" />
-  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797568255/logo-v2-whatsapp-fast.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/w_1200,h_630,c_pad,b_rgb:051c14,f_jpg,q_75/v1797568255/logo-v2-whatsapp-fast.jpg" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
@@ -14,6 +8,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Zoya &amp; Sikandar — Wedding Invitation" />
   <meta property="og:description" content="You are warmly invited to celebrate the wedding of Zoya &amp; Sikandar." />
+  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1024,6 +1024,232 @@
       }
     
   </style>
+<script id="sw-expiry-lock-v5">
+(function(){
+  var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
+  var WA = "923076649600";
+  var WM_MODE = "medium";
+  function normName(p){
+    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
+    try{ n = decodeURIComponent(n); }catch(e){}
+    return n.trim().toLowerCase().replace(/\.html$/i,'');
+  }
+  function sign(fn, payload){
+    var s = SALT + '|' + normName(fn) + '|' + String(payload);
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for(var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
+    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
+    return (p1+p2).slice(0,12);
+  }
+  function silenceMedia(resetTime){
+    try{
+      var els = document.querySelectorAll('audio,video');
+      for(var i=0;i<els.length;i++){
+        els[i].pause();
+        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
+      }
+    }catch(e){}
+  }
+  function applyWatermarkBoost(){
+    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
+    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
+    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
+    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
+    var oldSt = document.getElementById('sw-wm-boost-style');
+    if(oldSt) oldSt.remove();
+    var st = document.createElement('style');
+    st.id = 'sw-wm-boost-style';
+    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
+      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
+    (document.head || document.documentElement).appendChild(st);
+    var existing = document.querySelector('.demo-wm');
+    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
+    if(!existing){
+      existing = document.createElement('div');
+      existing.id = 'sw-demo-wm';
+      existing.className = 'demo-wm';
+      (document.body || document.documentElement).appendChild(existing);
+    }
+    var html = '';
+    for(var i=0;i<positions.length;i++){
+      html += '<span style="'+positions[i]+'">'+label+'</span>';
+    }
+    existing.innerHTML = html;
+  }
+  function disableStudioShieldForOwner(){
+    try{
+      document.body.classList.remove('capture-blur');
+      document.body.classList.remove('sw-capture-blur');
+      var st = document.createElement('style');
+      st.id = 'sw-owner-preview-style';
+      st.textContent = 'body.capture-blur #inviteShell{filter:none !important;} #captureShieldBanner,#sw-capture-shield{display:none !important;}';
+      (document.head || document.documentElement).appendChild(st);
+    }catch(e){}
+  }
+  function enableAntiScreenshot(){
+    if(document.getElementById('sw-capture-shield')) return;
+    // Neutralize older auto-clearing Studio banner so our strict manual-resume shield is the single source of truth
+    var oldStudioBanner = document.getElementById('captureShieldBanner');
+    if(oldStudioBanner){ oldStudioBanner.style.display = 'none'; }
+    if(!document.getElementById('sw-antishot-style')){
+      var st = document.createElement('style');
+      st.id = 'sw-antishot-style';
+      st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
+        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(26px) brightness(0.75) !important;transition:filter 0.05s ease !important;}'
+        + '#captureShieldBanner{display:none !important;}'
+        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.82);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
+        + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
+        + '@media print{body *{display:none !important;}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var shield = document.createElement('div');
+    shield.id = 'sw-capture-shield';
+    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
+      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
+      + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
+      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
+      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(shield);
+
+    var allowExtUntil = 0;
+    document.addEventListener('pointerdown', function(e){
+      if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
+    }, { passive: true });
+    function triggerBlur(force){
+      if(!force && Date.now() < allowExtUntil) return;
+      document.body.classList.add('sw-capture-blur');
+      silenceMedia(false);
+    }
+    function clearBlur(e){
+      if(e && e.stopPropagation) e.stopPropagation();
+      document.body.classList.remove('sw-capture-blur');
+      document.body.classList.remove('capture-blur');
+    }
+    shield.addEventListener('click', clearBlur);
+    var resBtn = shield.querySelector('#sw-resume-btn');
+    if(resBtn) resBtn.addEventListener('click', clearBlur);
+
+    // Block right-click & long-press copy
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    // Detect Android 3-finger screenshot swipe gesture immediately
+    document.addEventListener('touchstart', function(e){
+      if(e.touches && e.touches.length >= 3){
+        allowExtUntil = 0;
+        triggerBlur(true);
+      }
+    }, { passive: true });
+
+    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
+    document.addEventListener('keyup', function(e){
+      if(e.key === 'PrintScreen' || e.keyCode === 44){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      var k = e.key || '';
+      if(
+        k === 'PrintScreen' || e.keyCode === 44 ||
+        (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
+        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
+      ){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        e.preventDefault();
+      }
+      if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
+        allowExtUntil = 0;
+        if(k === 'p' || k === 'P') triggerBlur(true);
+        e.preventDefault();
+      }
+    });
+
+    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or app switcher (NO auto-clear on focus!)
+    window.addEventListener('blur', function(){
+      var ae = document.activeElement;
+      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
+      triggerBlur(false);
+    });
+    window.addEventListener('pagehide', function(){ triggerBlur(false); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) triggerBlur(false);
+    });
+  }
+  function showExpired(){
+    silenceMedia(true);
+    if(document.getElementById('sw-exp-overlay')) return;
+    var strip = document.getElementById('sw-exp-strip');
+    if(strip) strip.remove();
+    var ov = document.createElement('div');
+    ov.id = 'sw-exp-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
+    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
+      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
+      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
+      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
+      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(ov);
+    setInterval(function(){ silenceMedia(true); }, 1000);
+  }
+  function showOwnerPill(){
+    disableStudioShieldForOwner();
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483646;background:rgba(5,28,20,0.92);border:1px solid #d4af37;color:#f3d778;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.4);';
+    p.innerHTML = '<span>👑 Owner Preview (Shield Off)</span><button style="background:none;border:none;color:#f3d778;cursor:pointer;font-weight:700;font-size:12px;padding:0 2px;">✕</button>';
+    p.querySelector('button').onclick = function(){ p.remove(); };
+    document.body.appendChild(p);
+  }
+  function showCountdown(expiryMs){
+    var strip = document.createElement('div');
+    strip.id = 'sw-exp-strip';
+    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.96);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
+    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
+    document.body.appendChild(strip);
+    var timerEl = document.getElementById('sw-cd-timer');
+    function tick(){
+      var diff = expiryMs - Date.now();
+      if(diff <= 0){ showExpired(); return; }
+      var hrs = Math.floor(diff / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
+      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+  function run(){
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('e');
+    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
+    var parts = raw.split('.');
+    var payload = parts[0], sig = parts[1];
+    var expected = sign(window.location.pathname, payload);
+    if(sig !== expected){ showExpired(); return; }
+    if(payload === 'owner'){ showOwnerPill(); return; }
+    var expiryMs = parseInt(payload, 36);
+    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
+    applyWatermarkBoost();
+    enableAntiScreenshot();
+    showCountdown(expiryMs);
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+</script>
 </head>
 <body class="">
   
@@ -3514,242 +3740,6 @@
 
 
 
-<script id="sw-expiry-lock-v8">
-(function(){
-  var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
-  var WA = "923076649600";
-  var WM_MODE = "medium";
-  function normName(p){
-    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
-    try{ n = decodeURIComponent(n); }catch(e){}
-    return n.trim().toLowerCase().replace(/\.html$/i,'');
-  }
-  function sign(fn, payload){
-    var s = SALT + '|' + normName(fn) + '|' + String(payload);
-    var h1 = 0x811c9dc5, h2 = 0x01000193;
-    for(var i=0;i<s.length;i++){
-      var c = s.charCodeAt(i);
-      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
-      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
-    }
-    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
-    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
-    return (p1+p2).slice(0,12);
-  }
-  function silenceMedia(resetTime){
-    try{
-      var els = document.querySelectorAll('audio,video');
-      for(var i=0;i<els.length;i++){
-        els[i].pause();
-        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
-      }
-    }catch(e){}
-  }
-  function applyWatermarkBoost(){
-    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
-    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
-    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
-    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
-    var oldSt = document.getElementById('sw-wm-boost-style');
-    if(oldSt) oldSt.remove();
-    var st = document.createElement('style');
-    st.id = 'sw-wm-boost-style';
-    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
-      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
-    (document.head || document.documentElement).appendChild(st);
-    var existing = document.querySelector('.demo-wm');
-    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
-    if(!existing){
-      existing = document.createElement('div');
-      existing.id = 'sw-demo-wm';
-      existing.className = 'demo-wm';
-      (document.body || document.documentElement).appendChild(existing);
-    }
-    var html = '';
-    for(var i=0;i<positions.length;i++){
-      html += '<span style="'+positions[i]+'">'+label+'</span>';
-    }
-    existing.innerHTML = html;
-  }
-  function enableUnifiedAntiScreenshot(){
-    if(document.getElementById('sw-capture-shield')) return;
-    // Remove any legacy Studio banner to guarantee zero conflict
-    var oldStudioBanner = document.getElementById('captureShieldBanner');
-    if(oldStudioBanner && oldStudioBanner.parentNode){ oldStudioBanner.parentNode.removeChild(oldStudioBanner); }
-    document.body.classList.remove('capture-blur');
-
-    if(!document.getElementById('sw-antishot-style')){
-      var st = document.createElement('style');
-      st.id = 'sw-antishot-style';
-      st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
-        + 'body.capture-blur #inviteShell{filter:none !important;}'
-        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(28px) brightness(0.7) !important;transition:filter 0.04s ease !important;}'
-        + '#captureShieldBanner{display:none !important;}'
-        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.85);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
-        + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
-        + '@media print{body *{display:none !important;}}';
-      (document.head || document.documentElement).appendChild(st);
-    }
-    var shield = document.createElement('div');
-    shield.id = 'sw-capture-shield';
-    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
-      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
-      + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
-      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
-      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
-      + '</div>';
-    (document.body || document.documentElement).appendChild(shield);
-
-    var allowExtUntil = 0;
-    document.addEventListener('pointerdown', function(e){
-      if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
-    }, { passive: true });
-    function triggerBlur(force){
-      if(!force && Date.now() < allowExtUntil) return;
-      document.body.classList.add('sw-capture-blur');
-      silenceMedia(false);
-    }
-    function clearBlur(e){
-      if(e && e.stopPropagation) e.stopPropagation();
-      document.body.classList.remove('sw-capture-blur');
-      document.body.classList.remove('capture-blur');
-    }
-    shield.addEventListener('click', clearBlur);
-    var resBtn = shield.querySelector('#sw-resume-btn');
-    if(resBtn) resBtn.addEventListener('click', clearBlur);
-
-    // Block right-click & long-press copy
-    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
-
-    // Mobile Android/iOS multi-finger & OS gesture intercept triggers (3-finger swipe, touchcancel, pointercancel)
-    var multiTouchActive = false;
-    document.addEventListener('touchstart', function(e){
-      if(e.touches && e.touches.length >= 3){
-        multiTouchActive = true;
-        allowExtUntil = 0;
-        triggerBlur(true);
-      } else if(e.touches && e.touches.length >= 2){
-        multiTouchActive = true;
-      }
-    }, { passive: true });
-    document.addEventListener('touchcancel', function(){
-      allowExtUntil = 0;
-      triggerBlur(true);
-    }, { passive: true });
-    document.addEventListener('pointercancel', function(){
-      if(multiTouchActive){
-        multiTouchActive = false;
-        allowExtUntil = 0;
-        triggerBlur(true);
-      }
-    }, { passive: true });
-    document.addEventListener('touchend', function(e){
-      if(!e.touches || e.touches.length === 0){ multiTouchActive = false; }
-    }, { passive: true });
-
-    // Best-effort hardware VolumeDown listener (note: Android/iOS OS intercepts Power+VolDown before browsers)
-    document.addEventListener('keydown', function(e){
-      var k = e.key || '';
-      if(k === 'VolumeDown' || k === 'AudioVolumeDown' || e.keyCode === 182){
-        allowExtUntil = 0;
-        triggerBlur(true);
-      }
-    });
-    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
-    document.addEventListener('keyup', function(e){
-      if(e.key === 'PrintScreen' || e.keyCode === 44){
-        allowExtUntil = 0;
-        triggerBlur(true);
-        try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
-      }
-    });
-    document.addEventListener('keydown', function(e){
-      var k = e.key || '';
-      if(
-        k === 'PrintScreen' || e.keyCode === 44 ||
-        (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
-        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
-      ){
-        allowExtUntil = 0;
-        triggerBlur(true);
-        e.preventDefault();
-      }
-      if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
-        allowExtUntil = 0;
-        if(k === 'p' || k === 'P') triggerBlur(true);
-        e.preventDefault();
-      }
-    });
-
-    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or mobile app switcher
-    window.addEventListener('blur', function(){
-      var ae = document.activeElement;
-      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
-      triggerBlur(false);
-    });
-    window.addEventListener('pagehide', function(){ triggerBlur(false); });
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden) triggerBlur(false);
-    });
-  }
-  function showExpired(){
-    silenceMedia(true);
-    if(document.getElementById('sw-exp-overlay')) return;
-    var strip = document.getElementById('sw-exp-strip');
-    if(strip) strip.remove();
-    var ov = document.createElement('div');
-    ov.id = 'sw-exp-overlay';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
-    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
-    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
-      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
-      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
-      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
-      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
-      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
-      + '</div>';
-    (document.body || document.documentElement).appendChild(ov);
-    setInterval(function(){ silenceMedia(true); }, 1000);
-  }
-  function showCountdown(expiryMs){
-    var strip = document.createElement('div');
-    strip.id = 'sw-exp-strip';
-    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.96);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;';
-    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
-    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
-      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
-    document.body.appendChild(strip);
-    var timerEl = document.getElementById('sw-cd-timer');
-    function tick(){
-      var diff = expiryMs - Date.now();
-      if(diff <= 0){ showExpired(); return; }
-      var hrs = Math.floor(diff / 3600000);
-      var mins = Math.floor((diff % 3600000) / 60000);
-      var secs = Math.floor((diff % 60000) / 1000);
-      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
-      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
-      setTimeout(tick, 1000);
-    }
-    tick();
-  }
-  function run(){
-    var params = new URLSearchParams(window.location.search);
-    var raw = params.get('e');
-    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
-    var parts = raw.split('.');
-    var payload = parts[0], sig = parts[1];
-    var expected = sign(window.location.pathname, payload);
-    if(sig !== expected){ showExpired(); return; }
-    var expiryMs = parseInt(payload, 36);
-    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
-    applyWatermarkBoost();
-    enableUnifiedAntiScreenshot();
-    showCountdown(expiryMs);
-  }
-  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
-})();
-</script>
 <!-- SW_V64_AUDIO_START -->
 <script>
 (function(){
