@@ -8,12 +8,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hoorain &amp; Zaviyar — Wedding Invitation" />
   <meta property="og:description" content="You are warmly invited to celebrate the wedding of Hoorain &amp; Zaviyar." />
-  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/f_auto,q_auto,w_800/v1797568255/logo-v2-whatsapp-fast.jpg" />
-  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/f_auto,q_auto,w_800/v1797568255/logo-v2-whatsapp-fast.jpg" />
+  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/f_auto,q_auto,w_800/v1797568255/logo-v2-whatsapp-fast.jpg" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797568255/logo-v2-whatsapp-fast.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1028,7 +1028,7 @@
 (function(){
   var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
   var WA = "923076649600";
-  var WM_MODE = "medium";
+  var WM_MODE = "keep";
   function normName(p){
     var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
     try{ n = decodeURIComponent(n); }catch(e){}
@@ -1241,6 +1241,7 @@
     var expected = sign(window.location.pathname, payload);
     if(sig !== expected){ showExpired(); return; }
     if(payload === 'owner'){ showOwnerPill(); return; }
+    if(payload === 'noexp'){ applyWatermarkBoost(); enableAntiScreenshot(); return; }
     var expiryMs = parseInt(payload, 36);
     if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
     applyWatermarkBoost();
