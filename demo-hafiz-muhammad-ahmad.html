@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوت نامہ تکمیلِ حفظِ قرآن و دستار بندی</title>
+  <meta property="og:title" content="دعوت نامہ تکمیلِ حفظِ قرآن و دستار بندی" />
+  <meta property="og:description" content="اتوار، 17 جنوری 2027 • جامع مسجد النور، سول لائنز، گوجرانوالہ" />
+  <meta property="og:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797841652/WhatsApp_Image_2026-12-21_at_1.27.02_PM.jpg" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797841652/WhatsApp_Image_2026-12-21_at_1.27.02_PM.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/miu7pe9h/image/upload/v1797841652/WhatsApp_Image_2026-12-21_at_1.27.02_PM.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06241a;
+      --primary: #0c3b2c;
+      --secondary: #051c14;
+      --accent: #d4af37;
+      --accent-light: #f6df8f;
+      --paper: #fbf9f2;
+      --ink: #14261e;
+      --muted: #4d6157;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: 'Amiri', 'Noto Nastaliq Urdu', serif; overflow-x: clip;
+      user-select:none;-webkit-user-select:none;
+    }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-ur { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2.15; }
+    .shell {
+      max-width: 440px; margin: 0 auto; min-height: 100dvh; position: relative;
+      background: var(--paper); box-shadow: 0 24px 70px rgba(0,0,0,0.55); overflow-x: clip;
+    }
+    #hqAmbCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 65; }
+
+    /* Top HUD */
+    .top-hud {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 85;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .hud-btn {
+      pointer-events: auto; padding: 6px 12px; border-radius: 999px;
+      background: rgba(10, 22, 16, 0.86); color: var(--accent-light);
+      border: 1.3px solid var(--accent); font-size: 11px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      font-family: 'Cinzel', 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* Real Photorealistic Opening Video Stage */
+    .gate-stage {
+      position: relative; width: 100%; height: 100svh; min-height: 100svh;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: var(--primary); cursor: pointer;
+    }
+    .gate-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 2;
+      pointer-events: none;
+    }
+    .vid-p { display: block; } .vid-l { display: none; }
+    @media (min-width: 768px) { .vid-p { display: none; } .vid-l { display: block; } }
+
+    .gate-seal-box {
+      position: absolute; left: 50%; top: 52%;
+      transform: translate(-50%, -50%); z-index: 20; text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .gate-stage.opened .gate-seal-box { opacity: 0; transform: translate(-50%, -50%) scale(0.82); pointer-events: none; }
+    .seal-medallion {
+      width: 106px; height: 106px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden;
+      border: 2.5px solid #fff8e2; position: relative;
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.85);
+      display: flex; align-items: center; justify-content: center;
+      animation: pulseSeal 2.2s infinite ease-in-out;
+    }
+    .seal-medallion img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
+    .seal-medallion span { position: relative; z-index: 2; color: #fffdf2; font-family: 'Amiri', serif; font-size: 28px; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.88); }
+    @keyframes pulseSeal { 0%,100% { transform: scale(0.96); } 50% { transform: scale(1.05); } }
+    .gate-pill {
+      display: inline-block; padding: 7px 18px; border-radius: 999px;
+      background: rgba(10, 20, 15, 0.88); color: var(--accent-light);
+      border: 1.3px solid var(--accent); font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45); white-space: nowrap;
+    }
+
+    .video-name-ov {
+      position: absolute; left: 50%; top: 20%;
+      transform: translate(-50%, -40%); width: 90%; text-align: center;
+      z-index: 22; opacity: 0; pointer-events: none; transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .video-name-ov.visible { opacity: 1; transform: translate(-50%, -50%); }
+    .scroll-down-dock {
+      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+      z-index: 26; text-align: center;
+    }
+
+    /* Real 3:4 Carved Stationery Body (Exact ShadiWeds Architecture — Zero SVG) */
+    .card-wrap {
+      position: relative; z-index: 20; padding: 30px 18px 34px; overflow: clip;
+      background: var(--paper);
+      margin-top: -12px; border-radius: 22px 22px 0 0; border-top: 1.5px solid rgba(212,175,55,0.6); box-shadow: 0 -10px 26px rgba(0,0,0,0.3);
+    }
+    .marble-stack {
+      position: absolute; top: 0; left: 0; right: 0; bottom: -40px; z-index: 0; pointer-events: none;
+      display: flex; flex-direction: column;
+      background: url('https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_1080/v1795598824/media-generation-backdrop-option3-symmetric-0-ec44e3fa-45cf-4a63-8da6-4191ad5f37b9.webp') top center / 100% auto repeat-y;
+    }
+    .marble-tile { width: 100%; height: auto; flex: 0 0 auto; object-fit: contain; display: block; }
+    .marble-tile.mirror { transform: scaleY(-1); }
+    .marble-stack::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(251,249,242,0) 0%, rgba(251,249,242,0.08) 12%, rgba(251,249,242,0.84) 22%, rgba(251,249,242,0.94) 50%, rgba(251,249,242,0.84) 78%, rgba(251,249,242,0.08) 88%, rgba(251,249,242,0) 100%);
+    }
+    .body-inner { position: relative; z-index: 5; text-align: center; }
+
+    .bismillah { font-family: 'Amiri', serif; font-size: 28px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
+    .crest-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 5px 20px; margin: 0 auto 10px; border-radius: 999px;
+      border: 1.4px solid var(--accent);
+      background: linear-gradient(135deg, rgba(255,253,248,0.96), rgba(246,231,193,0.62));
+      color: var(--primary); font-family: 'Amiri', serif; font-size: 16px; font-weight: 700;
+    }
+    .main-heading { font-size: 22px; font-weight: 700; color: var(--primary); margin: 4px 0 8px; }
+    .sub-text { font-size: 14px; color: var(--muted); margin: 0 auto 10px; max-width: 300px; }
+    .hafiz-name-plaque {
+      display: inline-block; padding: 10px 26px; margin: 6px auto 8px;
+      border-radius: 18px; border: 1.5px solid var(--accent);
+      background: linear-gradient(155deg, var(--primary) 0%, var(--secondary) 100%);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+    .hafiz-name { font-size: 27px; font-weight: 700; color: var(--accent-light); margin: 0; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .parent-line { font-size: 15px; font-weight: 700; color: var(--ink); margin: 6px 0 2px; }
+    .madrasa-line { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+    .hero-photo {
+      width: 88%; max-width: 300px; height: 170px; object-fit: cover; border-radius: 18px;
+      border: 1.5px solid var(--accent); margin: 10px auto 12px; display: block;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+
+    .hadith-banner {
+      margin: 16px auto 0; width: 88%; max-width: 330px; padding: 16px 14px; border-radius: 20px;
+      background: linear-gradient(155deg, var(--primary) 0%, var(--secondary) 100%);
+      border: 1.5px solid var(--accent); color: #fffaf0;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    .hadith-banner .h-ar { font-family: 'Amiri', serif; font-size: 21px; font-weight: 700; color: var(--accent-light); margin: 0 0 6px; line-height: 1.85; }
+    .hadith-banner .h-tr { font-size: 12.5px; color: #f6efe0; margin: 0; }
+
+    .ivory-card {
+      margin: 16px auto 0; width: 88%; max-width: 330px; padding: 16px 14px; border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255,253,249,0.97) 0%, rgba(247,240,223,0.95) 100%);
+      border: 1.4px solid var(--accent); color: var(--ink);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.1); text-align: center; position: relative; z-index: 15;
+    }
+    .section-kicker { font-size: 12px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
+
+    /* Silk Scroll Date Reveal */
+    .silk-scroll-wrap { width: 100%; max-width: 280px; margin: 6px auto; display: flex; flex-direction: column; align-items: center; --scroll-prog: 0; }
+    .silk-roller { width: 100%; height: 16px; border-radius: 999px; background: linear-gradient(180deg, #9a6e1d, #f6e19a 45%, #8f6215); border: 1px solid #6b470c; box-shadow: 0 4px 10px rgba(0,0,0,0.22); }
+    .silk-body {
+      width: 86%; height: calc(var(--scroll-prog) * 160px); overflow: hidden;
+      background: linear-gradient(90deg, #dfd0b2 0%, #fcf7ec 14%, #fffdf8 50%, #fcf7ec 86%, #dfd0b2 100%);
+      box-shadow: inset 0 10px 14px -8px rgba(0,0,0,0.32), inset 0 -10px 14px -8px rgba(0,0,0,0.32);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .silk-inner { height: 160px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .silk-seal-btn {
+      margin-top: -11px; z-index: 10; padding: 5px 15px; border-radius: 999px;
+      background: linear-gradient(135deg, #f6e19a, #b88928); color: #2b1a04;
+      border: 1.5px solid #fff8e2; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 270px; margin: 8px auto; perspective: 900px; }
+    .flip-card { position: relative; height: 88px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.7s ease; }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border: 1.4px solid var(--accent); font-weight: 700; }
+    .flip-front { background: #fffdf9; color: var(--primary); font-size: 11px; }
+    .flip-back { background: var(--primary); color: var(--accent-light); transform: rotateY(180deg); font-size: 19px; }
+
+    .date-pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; }
+    .date-pill { padding: 9px 6px; border-radius: 13px; background: rgba(12, 59, 44, 0.07); border: 1px solid rgba(184, 137, 40, 0.45); font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 8px; }
+    .cd-tile { background: var(--primary); color: #fff8e2; border: 1px solid var(--accent); border-radius: 12px; padding: 8px 4px; }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; }
+    .cd-lbl { font-size: 9px; opacity: 0.85; }
+
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid rgba(184, 137, 40, 0.3); margin-bottom: 7px; }
+    .prog-time { font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--primary); color: var(--accent-light); white-space: nowrap; }
+
+    .royal-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 17px; min-height: 38px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--accent-light); border: 1.4px solid var(--accent);
+      font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18); touch-action: manipulation;
+    }
+    .royal-btn-out {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; min-height: 36px; border-radius: 999px;
+      background: #fff; color: var(--primary); border: 1.2px solid var(--accent);
+      font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; touch-action: manipulation;
+    }
+    .royal-btn-out.said { background: linear-gradient(135deg, #f3d778, #d4af37); color: #1b1208; }
+
+    .lf-list { list-style: none; padding: 0; margin: 0; }
+    .lf-item { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .lf-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+    .lf-row .lf-item { display: inline-flex; align-items: center; }
+    .lf-row .lf-item:not(:last-child)::after { content: '✦'; margin: 0 6px; font-size: 8px; color: var(--accent); }
+    .lf-line { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .lf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed rgba(184, 137, 40, 0.3); }
+    .contact-row:last-child { border-bottom: none; }
+    .c-btn { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: var(--primary); color: #fff8e2; font-size: 14px; }
+    .c-btn.wa { background: #25D366; color: #fff; }
+
+    .wa-tray { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(184,137,40,0.35); display: none; flex-direction: column; gap: 6px; }
+    .wa-tray.open { display: flex; }
+    .wa-chip { width: 100%; padding: 8px 11px; border-radius: 12px; background: #fff; border: 1px solid rgba(184,137,40,0.45); color: var(--ink); font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+
+    body.lang-en .only-ur { display: none !important; }
+    body.lang-ur .only-en { display: none !important; }
+    body.lang-ur .rtl-box { direction: rtl; }
+
+    
+    .demo-wm { position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden; }
+    .demo-wm span {
+      position: absolute; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.2em; color: rgba(212, 175, 55, 0.26);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      transform: translate(-50%, -50%) rotate(-24deg); white-space: nowrap;
+    }
+    .exp-lock { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(6, 18, 13, 0.96); color: #fff8e2; text-align: center; }
+    .exp-lock.active { display: flex; }
+    
+  </style>
+<script id="sw-expiry-lock-v5">
+(function(){
+  var SALT = "SW_ROYAL_V5_92307_MUGHAL_SALT_2026";
+  var WA = "923076649600";
+  var WM_MODE = "keep";
+  function normName(p){
+    var n = String(p||'').split('/').pop().split('?')[0].split('#')[0];
+    try{ n = decodeURIComponent(n); }catch(e){}
+    return n.trim().toLowerCase().replace(/\.html$/i,'');
+  }
+  function sign(fn, payload){
+    var s = SALT + '|' + normName(fn) + '|' + String(payload);
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for(var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    var p1 = (h1>>>0).toString(36); while(p1.length<7) p1='0'+p1;
+    var p2 = (h2>>>0).toString(36); while(p2.length<7) p2='0'+p2;
+    return (p1+p2).slice(0,12);
+  }
+  function silenceMedia(resetTime){
+    try{
+      var els = document.querySelectorAll('audio,video');
+      for(var i=0;i<els.length;i++){
+        els[i].pause();
+        if(resetTime){ els[i].muted=true; els[i].currentTime=0; }
+      }
+    }catch(e){}
+  }
+  function applyWatermarkBoost(){
+    if(WM_MODE !== 'medium' && WM_MODE !== 'strong') return;
+    var alpha = WM_MODE === 'strong' ? '0.65' : '0.45';
+    var shAlpha = WM_MODE === 'strong' ? '0.78' : '0.52';
+    var label = WM_MODE === 'strong' ? 'SHADIWEDS INVITES • DEMO PREVIEW — NOT FOR SHARING' : 'SHADIWEDS INVITES • DEMO PREVIEW';
+    var oldSt = document.getElementById('sw-wm-boost-style');
+    if(oldSt) oldSt.remove();
+    var st = document.createElement('style');
+    st.id = 'sw-wm-boost-style';
+    st.textContent = '.demo-wm,#sw-demo-wm{position:fixed !important;inset:0 !important;z-index:2147483640 !important;pointer-events:none !important;overflow:hidden !important;}'
+      + '.demo-wm span,#sw-demo-wm span{position:absolute;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700;letter-spacing:0.18em;color:rgba(212,175,55,'+alpha+') !important;text-shadow:0 1px 3px rgba(0,0,0,'+shAlpha+') !important;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;}';
+    (document.head || document.documentElement).appendChild(st);
+    var existing = document.querySelector('.demo-wm');
+    var positions = ['top:14%;left:24%;','top:22%;left:78%;','top:44%;left:50%;','top:64%;left:22%;','top:74%;left:76%;','top:88%;left:48%;'];
+    if(!existing){
+      existing = document.createElement('div');
+      existing.id = 'sw-demo-wm';
+      existing.className = 'demo-wm';
+      (document.body || document.documentElement).appendChild(existing);
+    }
+    var html = '';
+    for(var i=0;i<positions.length;i++){
+      html += '<span style="'+positions[i]+'">'+label+'</span>';
+    }
+    existing.innerHTML = html;
+  }
+  function disableStudioShieldForOwner(){
+    try{
+      document.body.classList.remove('capture-blur');
+      document.body.classList.remove('sw-capture-blur');
+      var st = document.createElement('style');
+      st.id = 'sw-owner-preview-style';
+      st.textContent = 'body.capture-blur #inviteShell{filter:none !important;} #captureShieldBanner,#sw-capture-shield{display:none !important;}';
+      (document.head || document.documentElement).appendChild(st);
+    }catch(e){}
+  }
+  function enableAntiScreenshot(){
+    if(document.getElementById('sw-capture-shield')) return;
+    // Neutralize older auto-clearing Studio banner so our strict manual-resume shield is the single source of truth
+    var oldStudioBanner = document.getElementById('captureShieldBanner');
+    if(oldStudioBanner){ oldStudioBanner.style.display = 'none'; }
+    if(!document.getElementById('sw-antishot-style')){
+      var st = document.createElement('style');
+      st.id = 'sw-antishot-style';
+      st.textContent = 'html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;}'
+        + 'body.sw-capture-blur #inviteShell,body.sw-capture-blur > *:not(#sw-capture-shield):not(#sw-exp-overlay):not(script):not(style){filter:blur(26px) brightness(0.75) !important;transition:filter 0.05s ease !important;}'
+        + '#captureShieldBanner{display:none !important;}'
+        + '#sw-capture-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,5,0.82);color:#fff8e2;text-align:center;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;}'
+        + 'body.sw-capture-blur #sw-capture-shield{display:flex !important;}'
+        + '@media print{body *{display:none !important;}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var shield = document.createElement('div');
+    shield.id = 'sw-capture-shield';
+    shield.innerHTML = '<div style="max-width:320px;width:100%;padding:24px;border-radius:22px;border:1.5px solid #d4af37;background:#1b120b;box-shadow:0 20px 50px rgba(0,0,0,0.68);">'
+      + '<div style="font-size:28px;margin-bottom:6px;">🔒</div>'
+      + '<h3 style="margin:0 0 6px;color:#fae6a2;font-size:15px;font-weight:700;letter-spacing:0.5px;">Screen Capture Protected</h3>'
+      + '<p style="font-size:12px;opacity:0.92;margin:0 0 14px;line-height:1.55;">Screenshots &amp; screen recording are disabled on Demo Previews. Tap below to resume viewing.</p>'
+      + '<button type="button" id="sw-resume-btn" style="padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;border:none;font-weight:800;font-size:12px;cursor:pointer;">Resume Preview</button>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(shield);
+
+    var allowExtUntil = 0;
+    document.addEventListener('pointerdown', function(e){
+      if(e.target && e.target.closest && e.target.closest('a[href]')){ allowExtUntil = Date.now() + 3000; }
+    }, { passive: true });
+    function triggerBlur(force){
+      if(!force && Date.now() < allowExtUntil) return;
+      document.body.classList.add('sw-capture-blur');
+      silenceMedia(false);
+    }
+    function clearBlur(e){
+      if(e && e.stopPropagation) e.stopPropagation();
+      document.body.classList.remove('sw-capture-blur');
+      document.body.classList.remove('capture-blur');
+    }
+    shield.addEventListener('click', clearBlur);
+    var resBtn = shield.querySelector('#sw-resume-btn');
+    if(resBtn) resBtn.addEventListener('click', clearBlur);
+
+    // Block right-click & long-press copy
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    // Detect Android 3-finger screenshot swipe gesture immediately
+    document.addEventListener('touchstart', function(e){
+      if(e.touches && e.touches.length >= 3){
+        allowExtUntil = 0;
+        triggerBlur(true);
+      }
+    }, { passive: true });
+
+    // Desktop screenshot shortcuts (PrintScreen, Win+Shift+S, Cmd+Shift+3/4/5, DevTools, Print)
+    document.addEventListener('keyup', function(e){
+      if(e.key === 'PrintScreen' || e.keyCode === 44){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(''); }catch(err){}
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      var k = e.key || '';
+      if(
+        k === 'PrintScreen' || e.keyCode === 44 ||
+        (e.metaKey && e.shiftKey && ['s','S','3','4','5'].indexOf(k) !== -1) ||
+        (e.ctrlKey && e.shiftKey && ['s','S','I','i','J','j','C','c'].indexOf(k) !== -1)
+      ){
+        allowExtUntil = 0;
+        triggerBlur(true);
+        e.preventDefault();
+      }
+      if(k === 'F12' || (e.ctrlKey && ['u','U','s','S','c','C','p','P'].indexOf(k) !== -1)){
+        allowExtUntil = 0;
+        if(k === 'p' || k === 'P') triggerBlur(true);
+        e.preventDefault();
+      }
+    });
+
+    // Strict manual-resume lock on tab switch, Snipping Tool overlay, or app switcher (NO auto-clear on focus!)
+    window.addEventListener('blur', function(){
+      var ae = document.activeElement;
+      if(ae && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae.tagName)) return;
+      triggerBlur(false);
+    });
+    window.addEventListener('pagehide', function(){ triggerBlur(false); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) triggerBlur(false);
+    });
+  }
+  function showExpired(){
+    silenceMedia(true);
+    if(document.getElementById('sw-exp-overlay')) return;
+    var strip = document.getElementById('sw-exp-strip');
+    if(strip) strip.remove();
+    var ov = document.createElement('div');
+    ov.id = 'sw-exp-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(circle at top,#0d382a,#051c14 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;color:#f4efe1;text-align:center;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mera ShadiWeds demo link expire ho gaya hai. Mujhe apne naamon ke saath naya free preview / order book karwana hai.');
+    ov.innerHTML = '<div style="max-width:400px;width:100%;background:rgba(8,41,30,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:22px;padding:30px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
+      + '<div style="font-size:40px;margin-bottom:10px;">⏳</div>'
+      + '<div style="font-size:11px;letter-spacing:3px;color:#f3d778;font-weight:700;margin-bottom:8px;">SHADIWEDS INVITES</div>'
+      + '<h2 style="margin:0 0 12px;font-size:22px;color:#f3d778;font-weight:800;">Demo Link Expired</h2>'
+      + '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#d6e7df;">Ye demo link expire ho chuka hai. Apne naamon ke saath naya free preview ya order book karne ke liye WhatsApp par rabta karein.</p>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="display:inline-block;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,#f3d778,#d4af37,#a67c1e);color:#051c14;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(212,175,55,0.35);">📲 WhatsApp Par Rabta Karein</a>'
+      + '</div>';
+    (document.body || document.documentElement).appendChild(ov);
+    setInterval(function(){ silenceMedia(true); }, 1000);
+  }
+  function showOwnerPill(){
+    disableStudioShieldForOwner();
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483646;background:rgba(5,28,20,0.92);border:1px solid #d4af37;color:#f3d778;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.4);';
+    p.innerHTML = '<span>👑 Owner Preview (Shield Off)</span><button style="background:none;border:none;color:#f3d778;cursor:pointer;font-weight:700;font-size:12px;padding:0 2px;">✕</button>';
+    p.querySelector('button').onclick = function(){ p.remove(); };
+    document.body.appendChild(p);
+  }
+  function showCountdown(expiryMs){
+    var strip = document.createElement('div');
+    strip.id = 'sw-exp-strip';
+    strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:rgba(5,28,20,0.96);border-top:1px solid rgba(212,175,55,0.5);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;';
+    var waMsg = encodeURIComponent('Assalam-o-Alaikum! Mujhe ye ShadiWeds demo pasand aaya hai. Apne naamon ke saath order book karwana hai.');
+    strip.innerHTML = '<div style="font-size:12px;color:#f3d778;font-weight:700;">⏳ Demo expires in <span id="sw-cd-timer" style="font-family:monospace;color:#fff;">--:--:--</span></div>'
+      + '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#f3d778,#d4af37);color:#051c14;font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;">Order Now</a>';
+    document.body.appendChild(strip);
+    var timerEl = document.getElementById('sw-cd-timer');
+    function tick(){
+      var diff = expiryMs - Date.now();
+      if(diff <= 0){ showExpired(); return; }
+      var hrs = Math.floor(diff / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var f = function(n){ return n < 10 ? '0'+n : ''+n; };
+      if(timerEl) timerEl.textContent = f(hrs)+':'+f(mins)+':'+f(secs);
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+  function run(){
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('e');
+    if(!raw || raw.indexOf('.') === -1){ showExpired(); return; }
+    var parts = raw.split('.');
+    var payload = parts[0], sig = parts[1];
+    var expected = sign(window.location.pathname, payload);
+    if(sig !== expected){ showExpired(); return; }
+    if(payload === 'owner'){ showOwnerPill(); return; }
+    if(payload === 'noexp'){ applyWatermarkBoost(); enableAntiScreenshot(); return; }
+    var expiryMs = parseInt(payload, 36);
+    if(!expiryMs || isNaN(expiryMs) || Date.now() > expiryMs){ showExpired(); return; }
+    applyWatermarkBoost();
+    enableAntiScreenshot();
+    showCountdown(expiryMs);
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+</script>
+</head>
+<body class="lang-ur">
+  
+    <div class="demo-wm">
+      <span style="top:16%;left:25%;">ShadiWeds Invites</span>
+      <span style="top:45%;left:50%;">ShadiWeds Invites</span>
+      <span style="top:76%;left:72%;">ShadiWeds Invites</span>
+    </div>
+  
+  
+    <div id="demoExpLock" class="exp-lock">
+      <div style="max-width:320px;padding:24px;border-radius:20px;border:1.5px solid var(--accent);background:#0b261c;">
+        <h3 class="font-cinzel" style="margin:0 0 8px;color:var(--accent-light);">Demo Preview Expired</h3>
+        <p style="font-size:13px;margin:0 0 16px;">Contact ShadiWeds Invites on WhatsApp to unlock your final link.</p>
+        <a class="royal-btn" target="_blank" rel="noopener" href="https://wa.me/923076649600">WhatsApp Studio</a>
+      </div>
+    </div>
+  
+
+  <canvas id="hqAmbCanvas"></canvas>
+
+  <div class="top-hud">
+    <div style="display:flex;gap:6px;">
+      <button id="replayBtn" type="button" class="hud-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↻</button>
+      <button id="langBtn" type="button" class="hud-btn" onclick="window.__hqToggleLang && window.__hqToggleLang()">English</button>
+    </div>
+    <button id="audioBtn" type="button" class="hud-btn" onclick="window.__hqToggleAudio && window.__hqToggleAudio()">🔊</button>
+  </div>
+  <audio id="bgAudio" loop preload="none" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Bismillah.mp3"></audio>
+
+  <div id="mainShell" class="shell">
+    
+      <section id="gateStage" class="gate-stage" onclick="window.__hqOpenGate && window.__hqOpenGate()">
+        <video id="vidP" class="gate-video vid-p" playsinline webkit-playsinline preload="metadata" poster="https://res.cloudinary.com/j6vfpcgl/video/upload/so_0,f_auto,q_auto:good,w_720/v1795600948/Islamic_wedding_invitation_palac__b56f6409_1080p.jpg" src="https://res.cloudinary.com/j6vfpcgl/video/upload/f_auto,q_auto:good,w_640,vc_auto/v1795600948/Islamic_wedding_invitation_palac__b56f6409_1080p.mp4"></video>
+        <video id="vidL" class="gate-video vid-l" playsinline webkit-playsinline preload="metadata" poster="https://res.cloudinary.com/j6vfpcgl/video/upload/so_0,f_auto,q_auto:good,w_1280/v1795600949/in_landscape_same_vedio_ef1e1a7b_1080p_1.jpg" src="https://res.cloudinary.com/j6vfpcgl/video/upload/f_auto,q_auto:good,w_1280,vc_auto/v1795600949/in_landscape_same_vedio_ef1e1a7b_1080p_1.mp4"></video>
+
+        <div id="gateSealBox" class="gate-seal-box">
+          
+            <div class="seal-medallion">
+              <img src="https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_400/v1795422534/Gold_wax_seal_medallion_29603c1f_2K.jpg" alt="" />
+              <span>القرآن</span>
+            </div>
+          
+          <div class="gate-pill only-ur font-ur">✦ دعوت نامہ کھولنے کے لیے کلک کریں ✦</div>
+          <div class="gate-pill only-en font-cinzel">✦ TAP TO OPEN INVITATION ✦</div>
+        </div>
+
+        
+          <div id="videoNameOv" class="video-name-ov">
+            <p class="only-ur font-ur" style="font-size:13px;color:var(--accent-light);margin:0 0 2px;text-shadow:0 2px 10px rgba(0,0,0,0.9);">اتوار، 17 جنوری 2027</p>
+            <p class="only-en font-cinzel" style="font-size:11px;color:var(--accent-light);margin:0 0 2px;text-shadow:0 2px 10px rgba(0,0,0,0.9);">Sunday, 17 January 2027</p>
+            <h2 class="only-ur font-ur" style="font-size:32px;color:#ffffff;margin:0;text-shadow:0 4px 16px rgba(0,0,0,0.9);">حافظ محمد احمد</h2>
+            <h2 class="only-en font-cinzel" style="font-size:24px;color:#ffffff;margin:0;text-shadow:0 4px 16px rgba(0,0,0,0.9);">Hafiz Muhammad Ahmad</h2>
+          </div>
+        
+
+        <div class="scroll-down-dock">
+          <button type="button" class="royal-btn" onclick="event.stopPropagation(); window.__hqJumpToCard && window.__hqJumpToCard();">
+            <span class="only-ur font-ur">کارڈ دیکھیں ↓</span>
+            <span class="only-en font-cinzel">View Card ↓</span>
+          </button>
+        </div>
+      </section>
+    
+
+    <main id="cardBody" class="card-wrap">
+      
+        <div class="marble-stack" aria-hidden="true">
+          <img class="marble-tile" loading="lazy" src="https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_1080/v1795598824/media-generation-backdrop-option3-symmetric-0-ec44e3fa-45cf-4a63-8da6-4191ad5f37b9.webp" alt="" />
+          <img class="marble-tile mirror" loading="lazy" src="https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_1080/v1795598824/media-generation-backdrop-option3-symmetric-0-ec44e3fa-45cf-4a63-8da6-4191ad5f37b9.webp" alt="" />
+          <img class="marble-tile" loading="lazy" src="https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_1080/v1795598824/media-generation-backdrop-option3-symmetric-0-ec44e3fa-45cf-4a63-8da6-4191ad5f37b9.webp" alt="" />
+        </div>
+      
+
+      <div class="body-inner">
+        <p class="bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <div class="crest-pill">✦ القرآن ✦</div>
+
+        <h1 class="main-heading only-ur font-ur" dir="rtl">دعوت نامہ تکمیلِ حفظِ قرآن و دستار بندی</h1>
+        <h1 class="main-heading only-en font-cinzel" style="font-size:19px;">Hafiz-e-Quran &amp; Dastaar Bandi</h1>
+        <p class="sub-text only-ur font-ur" dir="rtl">بفضلِ تعالیٰ ہمارے فرزندِ ارجمند نے قرآنِ مجید حفظ کرنے کی سعادت حاصل کی ہے</p>
+
+        <div class="hafiz-name-plaque">
+          <p class="hafiz-name only-ur font-ur" dir="rtl">حافظ محمد احمد</p>
+          <p class="hafiz-name only-en font-cinzel" style="font-size:21px;">Hafiz Muhammad Ahmad</p>
+        </div>
+
+        <p class="parent-line only-ur font-ur" dir="rtl">بن جناب طارق محمود صاحب</p>
+        <p class="parent-line only-en">Son of Mr. &amp; Mrs. Tariq Mahmood</p>
+        <p class="madrasa-line only-ur font-ur" dir="rtl">زیرِ سرپرستی: جامعہ تعلیم القرآن</p>
+        
+
+        
+
+        <p class="sub-text only-ur font-ur" dir="rtl">آپ تمام احباب و عزیز و اقارب سے پُرخلوص گزارش ہے کہ اس بابرکت تقریبِ دستار بندی و دعا میں شرکت فرما کر ہمارے بچے کو اپنی دعاؤں سے نوازیں۔</p>
+        <p class="sub-text only-en">With the immense blessings of Allah (SWT), we warmly invite you to join us in celebrating the completion of Hifz-ul-Quran &amp; Dastaar Bandi ceremony.</p>
+
+        
+          <div class="hadith-banner">
+            <p class="h-ar" dir="rtl" lang="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+            <p class="h-tr only-ur font-ur" dir="rtl">تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔ (صحیح بخاری)</p>
+            <p class="h-tr only-en" style="font-style:italic;">&quot;The best among you are those who learn the Quran and teach it.&quot; — Sahih al-Bukhari</p>
+          </div>
+        
+
+        <div class="ivory-card">
+          <p class="section-kicker only-ur font-ur">✦ تاریخ، وقت اور مقام ✦</p>
+          <p class="section-kicker only-en font-cinzel">✦ DATE, TIME &amp; VENUE ✦</p>
+
+          
+            <div id="hqSilkWrap" class="silk-scroll-wrap">
+              <div class="silk-roller"></div>
+              <div class="silk-body">
+                <div class="silk-inner">
+                  <p class="only-ur font-ur" style="font-size:11px;color:var(--muted);margin:0;">ان شاء اللہ • تاریخِ تقریب</p>
+                  <p class="only-en font-cinzel" style="font-size:9.5px;color:var(--muted);margin:0;">INSHA ALLAH • SAVE THE DATE</p>
+                  <p class="only-ur font-ur" style="font-size:16.5px;font-weight:700;color:var(--primary);margin:4px 0;">اتوار، 17 جنوری 2027</p>
+                  <p class="only-en font-cinzel" style="font-size:16px;font-weight:700;color:var(--primary);margin:4px 0;">17 January 2027</p>
+                  <p class="only-ur font-ur" style="font-size:13px;color:var(--ink);margin:0;">🕒 بوقتِ دوپہر 2:00 بجے</p>
+                  <p class="only-en" style="font-size:13px;color:var(--ink);margin:0;">🕒 2:00 PM Onwards</p>
+                </div>
+              </div>
+              <div class="silk-roller"></div>
+              <button id="hqSilkBtn" type="button" class="silk-seal-btn" onclick="window.__hqUnrollDate && window.__hqUnrollDate(this)">✦ <span class="only-ur">تاریخ دیکھنے کے لیے کلک کریں</span><span class="only-en">Tap to Unroll Date</span> ✦</button>
+            </div>
+          
+
+          
+            <div class="cd-grid">
+              <div class="cd-tile"><div id="cdD" class="cd-num">00</div><div class="cd-lbl only-ur">دن</div><div class="cd-lbl only-en">DAYS</div></div>
+              <div class="cd-tile"><div id="cdH" class="cd-num">00</div><div class="cd-lbl only-ur">گھنٹے</div><div class="cd-lbl only-en">HRS</div></div>
+              <div class="cd-tile"><div id="cdM" class="cd-num">00</div><div class="cd-lbl only-ur">منٹ</div><div class="cd-lbl only-en">MINS</div></div>
+              <div class="cd-tile"><div id="cdS" class="cd-num">00</div><div class="cd-lbl only-ur">سیکنڈ</div><div class="cd-lbl only-en">SECS</div></div>
+            </div>
+          
+
+          <p class="only-ur font-ur" dir="rtl" style="font-size:15px;font-weight:700;color:var(--primary);margin:10px 0 8px;">📍 جامع مسجد النور، سول لائنز، گوجرانوالہ</p>
+          <p class="only-en" style="font-size:15px;font-weight:700;color:var(--primary);margin:10px 0 8px;">📍 Jamia Masjid Al-Noor, Civil Lines, Gujranwala</p>
+
+          <img src="https://res.cloudinary.com/miu7pe9h/image/upload/f_auto,q_auto:good,w_1000/v1797392138/Marble_mosque_courtyard_wedding___bbb85767.jpg" loading="lazy" alt="Venue" style="width:100%;height:136px;object-fit:cover;border-radius:14px;border:1px solid var(--accent);margin-bottom:10px;" />
+
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <a class="royal-btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Civil+Lines+Gujranwala">📍 <span class="only-ur">گوگل میپس ↗</span><span class="only-en">Google Maps ↗</span></a>
+            <a class="royal-btn-out" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Hafiz-e-Quran%20%26%20Dastaar%20Bandi%20-%20Hafiz%20Muhammad%20Ahmad&dates=20270117T140000/20270117T170000&location=Jamia%20Masjid%20Al-Noor%2C%20Civil%20Lines%2C%20Gujranwala">🗓 <span class="only-ur">کیلنڈر محفوظ کریں</span><span class="only-en">Save Date</span></a>
+          </div>
+        </div>
+
+        
+          <div class="ivory-card rtl-box">
+            <p class="section-kicker only-ur font-ur">✦ ترتیبِ پروگرام ✦</p>
+            <p class="section-kicker only-en font-cinzel">✦ PROGRAM SCHEDULE ✦</p>
+            
+              <div class="prog-row">
+                <span class="font-ur" style="font-size:13.5px;font-weight:700;color:var(--ink);">تلاوتِ کلامِ پاک و نعتِ رسولِ مقبول ﷺ</span>
+                <span class="prog-time">2:00 PM</span>
+              </div>
+            
+              <div class="prog-row">
+                <span class="font-ur" style="font-size:13.5px;font-weight:700;color:var(--ink);">آخری سبق، دستار بندی و خصوصی دعا</span>
+                <span class="prog-time">2:45 PM</span>
+              </div>
+            
+              <div class="prog-row">
+                <span class="font-ur" style="font-size:13.5px;font-weight:700;color:var(--ink);">طعام (دعوتِ شکرانہ)</span>
+                <span class="prog-time">3:45 PM</span>
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="ivory-card rtl-box">
+            <p class="section-kicker only-ur font-ur">✦ چشم براہ / الداعی ✦</p>
+            <p class="section-kicker only-en font-cinzel">✦ Looking Forward ✦</p>
+            
+              <ul class="lf-list lf-row">
+                <li class="lf-item font-ur">حاجی طارق محمود</li><li class="lf-item font-ur">چوہدری کامران صدیقی</li><li class="lf-item font-ur">محمد بلال</li><li class="lf-item font-ur">عثمان طارق</li><li class="lf-item font-ur">حمزہ علی</li><li class="lf-item font-ur">اور تمام اہلِ خانہ</li>
+              </ul>
+            
+          </div>
+        
+
+        
+          <div class="ivory-card rtl-box">
+            <p class="section-kicker only-ur font-ur">✦ رابطہ نمبرز ✦</p>
+            <p class="section-kicker only-en font-cinzel">✦ FAMILY CONTACTS ✦</p>
+            
+              <div class="contact-row">
+                <span class="font-ur" style="font-size:14px;font-weight:700;">جناب طارق محمود</span>
+                <div style="display:flex;gap:6px;"><a class="c-btn" href="tel:+923001234567">📞</a><a class="c-btn wa" target="_blank" rel="noopener" href="https://wa.me/923001234567">💬</a></div>
+              </div>
+            
+            
+              <div class="contact-row">
+                <span class="font-ur" style="font-size:14px;font-weight:700;">محمد بلال</span>
+                <div style="display:flex;gap:6px;"><a class="c-btn" href="tel:+923007654321">📞</a><a class="c-btn wa" target="_blank" rel="noopener" href="https://wa.me/923007654321">💬</a></div>
+              </div>
+            
+          </div>
+        
+
+        
+          <div id="closingDuaBox" class="ivory-card">
+            <p class="font-ur" dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:20px;font-weight:700;color:var(--primary);margin:0 0 6px;">اللَّهُمَّ بَارِكْ لَهُ فِي حِفْظِ كِتَابِكَ وَاجْعَلْهُ نُورًا لَهُ وَلِوَالِدَيْهِ</p>
+            <p class="only-ur font-ur" dir="rtl" style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">اے اللہ! اس کے حفظِ قرآن میں برکت عطا فرما اور اسے اس کے والدین کے لیے نور بنا دے — آمین</p>
+            <p class="only-en" style="font-size:12.5px;font-style:italic;color:var(--muted);margin:0 0 12px;">O Allah, bless them in memorizing Your Book and make it a light for them and their parents — Ameen.</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;">
+              <button type="button" class="royal-btn" onclick="window.__hqAmeen && window.__hqAmeen(this)">🤲 <span class="only-ur">آمین کہیں</span><span class="only-en">Say Ameen</span></button>
+              <button type="button" class="royal-btn-out" onclick="window.__hqToggleWa && window.__hqToggleWa()">💌 <span class="only-ur">مبارکباد بھیجیں</span><span class="only-en">Send Mubarak</span></button>
+            </div>
+            <div id="hqWaTray" class="wa-tray">
+              <button type="button" class="wa-chip" data-msg="ماشاءاللہ! تکمیلِ حفظِ قرآن بہت بہت مبارک ہو، اللہ پاک مزید برکتیں عطا فرمائے — آمین"><span>✨ ماشاءاللہ! حفظِ قرآن بہت بہت مبارک ہو — آمین</span><span style="color:#25D366;font-weight:700;">↗</span></button>
+              <button type="button" class="wa-chip" data-msg="MashaAllah! Heartiest congratulations on becoming a Hafiz-e-Quran. May Allah bless you always — Ameen!"><span>🌙 MashaAllah! Mubarak on Hifz-e-Quran — Ameen</span><span style="color:#25D366;font-weight:700;">↗</span></button>
+            </div>
+          </div>
+        
+
+        
+          <p style="text-align:center;font-size:10.5px;color:var(--muted);margin:18px 0 0;opacity:0.9;">
+            Designed by <a target="_blank" rel="noopener" href="https://wa.me/923076649600" style="color:var(--primary);font-weight:700;text-decoration:none;">ShadiWeds Invites</a>
+          </p>
+        
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      var CFG = {"isDemo":true,"expAt":0,"hasVid":true,"ovStart":0,"waPhone":"923001234567","tapBless":true,"fxGold":true,"fxRose":true,"countdownIso":"2027-01-17T14:00","sprites":{"rose":"https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_256/v1795486453/Crimson_rose_petal_on_white_f38d0459_2K.png","gold":"https://res.cloudinary.com/j6vfpcgl/image/upload/f_auto,q_auto:good,w_256/v1795486452/Gold_leaf_flake_on_white_05854564_2K.png"}};
+      if (CFG.isDemo) {
+        document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+        if (CFG.expAt > 0 && Date.now() > CFG.expAt) {
+          var ex = document.getElementById('demoExpLock');
+          if (ex) ex.classList.add('active');
+        }
+      }
+
+      window.__hqToggleLang = function(){
+        var isUr = document.body.classList.toggle('lang-ur');
+        document.body.classList.toggle('lang-en', !isUr);
+        document.documentElement.lang = isUr ? 'ur' : 'en';
+        var b = document.getElementById('langBtn');
+        if (b) b.textContent = isUr ? 'English' : 'اردو';
+      };
+
+      window.__hqToggleAudio = function(){
+        var a = document.getElementById('bgAudio');
+        var b = document.getElementById('audioBtn');
+        if (!a) return;
+        if (a.paused) { a.play().catch(function(){}); if (b) b.textContent = '🔊'; }
+        else { a.pause(); if (b) b.textContent = '🔇'; }
+      };
+
+      window.__hqJumpToCard = function(){
+        var a = document.getElementById('bgAudio');
+        if (a && a.paused) a.play().catch(function(){});
+        var bd = document.getElementById('cardBody');
+        if (bd) bd.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      var gateOpened = false;
+      window.__hqOpenGate = function(){
+        if (gateOpened) { window.__hqJumpToCard(); return; }
+        gateOpened = true;
+        var g = document.getElementById('gateStage');
+        if (g) g.classList.add('opened');
+        var a = document.getElementById('bgAudio');
+        if (a) a.play().catch(function(){});
+        var vid = window.innerWidth >= 768 ? document.getElementById('vidL') : document.getElementById('vidP');
+        if (vid) {
+          if (a) vid.muted = true;
+          vid.play().catch(function(){});
+          vid.addEventListener('timeupdate', function(){
+            var ov = document.getElementById('videoNameOv');
+            if (ov && ((CFG.ovStart > 0 && vid.currentTime >= CFG.ovStart) || (CFG.ovStart === 0 && vid.duration && vid.currentTime >= vid.duration * 0.55))) {
+              ov.classList.add('visible');
+            }
+          });
+          vid.addEventListener('ended', function(){
+            var ov = document.getElementById('videoNameOv');
+            if (ov) ov.classList.add('visible');
+          });
+        }
+      };
+
+      window.__hqUnrollDate = function(btn){
+        var w = document.getElementById('hqSilkWrap');
+        if (w) w.style.setProperty('--scroll-prog', '1');
+        if (btn) btn.style.display = 'none';
+      };
+
+      var targetMs = new Date(CFG.countdownIso).getTime();
+      function tickCd(){
+        var dEl = document.getElementById('cdD');
+        if (!dEl || isNaN(targetMs)) return;
+        var diff = Math.max(0, targetMs - Date.now());
+        dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tickCd();
+      setInterval(tickCd, 1000);
+
+      /* Real PNG Sprite Petals & 24K Gold Leaf Canvas */
+      if (CFG.fxGold || CFG.fxRose) {
+        var cv = document.getElementById('hqAmbCanvas');
+        if (cv) {
+          var cx = cv.getContext('2d');
+          function rsz(){ cv.width = window.innerWidth; cv.height = window.innerHeight; }
+          rsz(); window.addEventListener('resize', rsz);
+          var sprites = {};
+          function loadSp(k, url) {
+            var im = new Image(); im.crossOrigin = 'anonymous';
+            im.onload = function(){
+              try {
+                var s = 96, c2 = document.createElement('canvas'); c2.width = s; c2.height = s;
+                var x2 = c2.getContext('2d'); x2.drawImage(im, 0, 0, s, s);
+                var id = x2.getImageData(0, 0, s, s), d = id.data;
+                for (var i = 0; i < d.length; i += 4) {
+                  if (d[i] > 226 && d[i+1] > 226 && d[i+2] > 226 && (Math.max(d[i],d[i+1],d[i+2]) - Math.min(d[i],d[i+1],d[i+2])) < 26) d[i+3] = 0;
+                }
+                x2.putImageData(id, 0, 0); sprites[k] = c2;
+              } catch(e){}
+            };
+            im.src = url;
+          }
+          if (CFG.fxRose) loadSp('rose', CFG.sprites.rose);
+          if (CFG.fxGold) loadSp('gold', CFG.sprites.gold);
+          var types = [];
+          if (CFG.fxRose) types.push('rose');
+          if (CFG.fxGold) types.push('gold');
+          var pts = [];
+          for (var i = 0; i < 20; i++) {
+            var tp = types[i % types.length];
+            pts.push({ tp: tp, x: Math.random() * cv.width, y: Math.random() * cv.height, sz: (tp === 'rose' ? 22 : 16) * (0.75 + Math.random() * 0.4), vy: 0.4 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.45, ph: Math.random() * 6.28, rot: Math.random() * 6.28 });
+          }
+          (function loop(){
+            cx.clearRect(0, 0, cv.width, cv.height);
+            for (var k = 0; k < pts.length; k++) {
+              var p = pts[k]; p.ph += 0.02; p.rot += 0.015; p.x += p.vx + Math.sin(p.ph) * 0.45; p.y += p.vy;
+              if (p.y > cv.height + 24) { p.y = -24; p.x = Math.random() * cv.width; }
+              if (sprites[p.tp]) {
+                cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = 0.82;
+                cx.drawImage(sprites[p.tp], -p.sz/2, -p.sz/2, p.sz, p.sz); cx.restore();
+              }
+            }
+            requestAnimationFrame(loop);
+          })();
+        }
+      }
+
+      /* Tap Blessing Pop-Up */
+      if (CFG.tapBless) {
+        var bIdx = 0;
+        var bUr = ['ما شاء اللہ', 'سبحان اللہ', 'بارک اللہ', 'آمین', 'مبارک ہو'];
+        var bEn = ['MashaAllah', 'SubhanAllah', 'BarakAllah', 'Ameen', 'Mubarak'];
+        document.addEventListener('pointerup', function(e){
+          if (e.target && e.target.closest('button, a, input, select, textarea, #gateStage')) return;
+          var isUr = document.body.classList.contains('lang-ur');
+          var el = document.createElement('div');
+          el.textContent = (isUr ? bUr : bEn)[bIdx++ % 5];
+          el.style.cssText = 'position:fixed;z-index:2147483640;pointer-events:none;white-space:nowrap;left:' + Math.max(60, Math.min(window.innerWidth - 60, e.clientX)) + 'px;top:' + Math.max(60, Math.min(window.innerHeight - 40, e.clientY)) + 'px;font-family:Amiri,serif;font-size:27px;font-weight:700;color:#fae094;text-shadow:0 2px 6px rgba(0,0,0,0.85);';
+          document.body.appendChild(el);
+          var st = null;
+          function anim(ts){
+            if (!st) st = ts;
+            var pr = (ts - st) / 1300;
+            if (pr >= 1) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+            el.style.opacity = (1 - pr).toFixed(3);
+            el.style.transform = 'translate(-50%, ' + (-30 - pr * 85).toFixed(1) + 'px)';
+            requestAnimationFrame(anim);
+          }
+          requestAnimationFrame(anim);
+        });
+      }
+
+      /* Ameen Float Engine */
+      window.__hqAmeen = function(btn){
+        var isUr = document.body.classList.contains('lang-ur');
+        var words = isUr ? ['آمین', '✦ آمین ✦', 'آمین یا رب', 'ماشاءاللہ'] : ['Ameen', '✦ Ameen ✦', 'Ameen Ya Rabb', 'MashaAllah'];
+        var lanes = [50, 26, 74, 48];
+        for (var i = 0; i < lanes.length; i++) {
+          (function(idx){
+            setTimeout(function(){
+              var n = document.createElement('div');
+              n.textContent = words[idx];
+              n.style.cssText = 'position:fixed;bottom:-50px;left:' + lanes[idx] + '%;z-index:2147483642;pointer-events:none;opacity:0;white-space:nowrap;font-family:Amiri,serif;font-size:34px;font-weight:700;color:#fce395;text-shadow:0 2px 6px rgba(0,0,0,0.9),0 0 14px rgba(255,214,102,0.85);';
+              document.body.appendChild(n);
+              var st = null, dist = (window.innerHeight || 700) + 150;
+              function step(ts){
+                if (!st) st = ts;
+                var p = (ts - st) / 5200;
+                if (p >= 1) { if (n.parentNode) n.parentNode.removeChild(n); return; }
+                var op = p < 0.12 ? p / 0.12 : (p > 0.82 ? Math.max(0, (1 - p) / 0.18) : 1);
+                n.style.opacity = op.toFixed(3);
+                n.style.transform = 'translate3d(calc(-50% + ' + (Math.sin(p * 6.28) * 14).toFixed(1) + 'px),' + (-p * dist).toFixed(1) + 'px,0)';
+                requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            }, idx * 650);
+          })(i);
+        }
+        if (btn) {
+          btn.classList.add('said');
+          btn.textContent = isUr ? '✓ آمین — جزاک اللہ خیر ✨' : '✓ Ameen — JazakAllah Khair ✨';
+        }
+      };
+
+      window.__hqToggleWa = function(){
+        var tr = document.getElementById('hqWaTray');
+        if (tr) tr.classList.toggle('open');
+      };
+
+      var tray = document.getElementById('hqWaTray');
+      if (tray) {
+        tray.querySelectorAll('.wa-chip').forEach(function(ch){
+          ch.addEventListener('click', function(){
+            var msg = ch.getAttribute('data-msg') || 'MashaAllah Mubarak!';
+            window.open('https://wa.me/' + CFG.waPhone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
