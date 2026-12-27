@@ -896,5 +896,48 @@
       }
     })();
   </script>
+<audio id="bgMusicEl" loop preload="none" src="https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Wedding-Nasheed.mp3"></audio>
+<!-- SW_V13_AUDIO_START -->
+<script>
+(function(){
+  var bg = document.getElementById('bgMusicEl');
+  var hasMp3 = true;
+  function enforceAudio(){
+    var on = !!(bg && bg.getAttribute('src') && bg.getAttribute('src').trim());
+    ['vidP','vidL'].forEach(function(id){
+      var v = document.getElementById(id);
+      if (v) { v.muted = on; v.volume = on ? 0 : 1; }
+    });
+  }
+  if (bg) {
+    if (hasMp3) {
+      bg.setAttribute('src', "https://res.cloudinary.com/miu7pe9h/video/upload/v1797490300/Wedding-Nasheed.mp3");
+      bg.loop = true;
+      bg.preload = 'none';
+      bg.load();
+    } else {
+      try { bg.pause(); bg.removeAttribute('src'); bg.load(); } catch(e) {}
+    }
+    bg.addEventListener('play', enforceAudio);
+    bg.addEventListener('ended', function(){
+      if (bg.getAttribute('src') && !bg.muted) { bg.currentTime = 0; bg.play().catch(function(){}); }
+    });
+  }
+  enforceAudio();
+  if (hasMp3 && bg) {
+    var started = false;
+    var tryStart = function(){
+      if (started || !bg.getAttribute('src')) return;
+      started = true;
+      bg.muted = false;
+      bg.play().catch(function(){ started = false; });
+      enforceAudio();
+    };
+    document.addEventListener('pointerdown', tryStart, { passive: true });
+    document.addEventListener('click', tryStart, { passive: true });
+  }
+})();
+</script>
+<!-- SW_V13_AUDIO_END -->
 </body>
 </html>
